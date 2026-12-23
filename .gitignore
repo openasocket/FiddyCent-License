@@ -1,0 +1,6 @@
+.DS_Store
+.crew/
+.local/
+__pycache__/
+*.py[cod]
+build/
