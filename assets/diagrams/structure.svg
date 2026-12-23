@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="560" viewBox="0 0 840 560" role="img" aria-labelledby="title desc">
+  <title id="title">A map of the FiddyCent license</title>
+  <desc id="desc">Four questions point to the relevant sections. Which release and list apply? Sections 1, 5 and 13 cover software identity and the embedded Schedule A. Who acts and who benefits? Section 4 defines covered parties and relationships. What can I do? Sections 2, 3, and 6 through 8 address the grant, restrictions on use, derivatives, sharing and export. What exceptions or limits apply? Sections 9 through 12 cover exceptions, termination, disclaimers and limits.</desc>
+  <style>
+    :root { --paper: #fff6e3; --ink: #192328; --petrol: #006c64; --red: #df4729; }
+    text { fill: var(--ink); font-family: system-ui, sans-serif; }
+    .headline { font-family: Georgia, serif; font-size: 52px; }
+    .question { font-size: 31px; font-weight: 750; }
+    .summary { font-size: 29px; }
+    .reference { fill: var(--petrol); font-size: 29px; font-weight: 700; }
+    .paper { fill: var(--paper); }
+    .rule { fill: none; stroke: var(--ink); stroke-width: 2; }
+    .divider { fill: none; stroke: var(--ink); stroke-opacity: .4; stroke-width: 1.5; }
+    .petrol { fill: none; stroke: var(--petrol); stroke-width: 2.75; }
+    .red { fill: none; stroke: var(--red); stroke-width: 3; }
+    .illustration { stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+
+  <rect class="paper" width="840" height="560"/>
+  <path class="rule" d="M28 25h784 M28 533h784"/>
+  <path class="red" d="M28 25h50"/>
+  <text class="headline" x="44" y="92">A map of the FiddyCent license</text>
+  <path class="divider" d="M44 120h752 M44 223h752 M44 326h752 M44 429h752"/>
+
+  <g class="illustration" aria-hidden="true">
+    <!-- Release packet -->
+    <path class="petrol" d="M52 150v-10h43v49H85 M44 150h28l13 13v34H44z M72 150v13h13 M52 173h22m-22 10h22"/>
+    <path class="red" d="M52 183h12"/>
+
+    <!-- People and relationships -->
+    <circle class="petrol" cx="57" cy="259" r="7"/>
+    <circle class="petrol" cx="84" cy="259" r="7"/>
+    <path class="petrol" d="M44 287v-4c0-5 5-9 13-9s13 4 13 9v4m1 0v-4c0-5 5-9 13-9s13 4 13 9v4"/>
+    <path class="red" d="M57 296h27"/>
+
+    <!-- Grant and downstream routes -->
+    <path class="petrol" d="M70 366H49v29h43v-14m-30-18h14v11m0-11 13-13m-10 0h10v10"/>
+    <path class="red" d="M56 387h17"/>
+
+    <!-- Limits -->
+    <path class="petrol" d="M70 450v49m-14 0h28m-37-39h46m-44 0-6 17h12zm42 0-6 17h12z M43 478c0 5 12 5 12 0 M85 478c0 5 12 5 12 0"/>
+    <path class="red" d="M65 453h10"/>
+  </g>
+
+  <g>
+    <text class="question" x="125" y="160">Which release and list apply?</text>
+    <text class="reference" x="796" y="160" text-anchor="end">§§1, 5, 13</text>
+    <text class="summary" x="125" y="201">Software identity and embedded Schedule A</text>
+  </g>
+
+  <g>
+    <text class="question" x="125" y="263">Who acts and who benefits?</text>
+    <text class="reference" x="796" y="263" text-anchor="end">§4</text>
+    <text class="summary" x="125" y="304">Covered parties and relationships</text>
+  </g>
+
+  <g>
+    <text class="question" x="125" y="366">What can I do?</text>
+    <text class="reference" x="796" y="366" text-anchor="end">§§2–3, 6–8</text>
+    <text class="summary" x="125" y="407">Grant, use, derivatives, sharing and export</text>
+  </g>
+
+  <g>
+    <text class="question" x="125" y="469">What exceptions or limits apply?</text>
+    <text class="reference" x="796" y="469" text-anchor="end">§§9–12</text>
+    <text class="summary" x="125" y="510">Exceptions, termination, disclaimers and limits</text>
+  </g>
+</svg>

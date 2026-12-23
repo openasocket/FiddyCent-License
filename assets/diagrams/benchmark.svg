@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="420" viewBox="0 0 840 420" role="img" aria-labelledby="title desc">
+  <title id="title">A private benchmark for a listed client</title>
+  <desc id="desc">Fictional example. An otherwise eligible consultant runs Rill 1.5 and sends a private benchmark PDF materially derived from Rill to their client, Juniper Ferry. The client is named in that release’s Schedule A. Section 7 bars sending the PDF when it is meant or reasonably expected to help the client benefit from Rill.</desc>
+  <style>
+    :root { --paper: #fff6e3; --ink: #192328; --petrol: #006c64; --red: #df4729; }
+    text { fill: var(--ink); font-family: system-ui, sans-serif; }
+    .headline { font-family: Georgia, serif; font-size: 52px; }
+    .name { font-size: 28px; font-weight: 750; }
+    .detail { font-size: 28px; }
+    .caption { font-size: 27px; }
+    .paper { fill: var(--paper); }
+    .rule { fill: none; stroke: var(--ink); stroke-width: 2; }
+    .petrol { fill: none; stroke: var(--petrol); stroke-width: 3; }
+    .red { fill: none; stroke: var(--red); stroke-width: 3; }
+    .illustration { stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect class="paper" width="840" height="420"/>
+  <path class="rule" d="M28 25h784 M28 393h784"/>
+  <path class="red" d="M28 25h50"/>
+  <text class="headline" x="44" y="92">A private benchmark</text>
+
+  <g class="illustration" aria-hidden="true">
+    <!-- Workstation -->
+    <rect class="petrol" x="114" y="131" width="76" height="52" rx="2"/>
+    <path class="petrol" d="M114 172h76m-38 11v13m-17 0h34 M140 145l-6 6 6 6m24-12 6 6-6 6m-9-16-6 20"/>
+    <path class="petrol" d="M219 161h135m-11-10 11 10-11 10"/>
+
+    <!-- Benchmark report -->
+    <path class="rule" d="M391 130h37l21 21v54h-58z M428 130v21h21"/>
+    <path class="petrol" d="M404 188h32m-26 0v-11m10 11v-22m10 22v-15"/>
+    <path class="red" d="M485 161h147m-11-10 11 10-11 10" stroke-dasharray="6 6"/>
+    <circle class="paper" cx="560" cy="161" r="17"/>
+    <circle class="red" cx="560" cy="161" r="17"/>
+    <path class="red" d="m548 173 24-24"/>
+
+    <!-- Client's Schedule A entry -->
+    <path class="rule" d="M674 132h57l14 14v54h-71z M731 132v14h14 M685 148h29m-29 12h46m-46 12h46m-46 12h27"/>
+    <path class="red" d="M685 172h46"/>
+  </g>
+
+  <g text-anchor="middle">
+    <text class="name" x="152" y="244">Eligible consultant</text>
+    <text class="detail" x="152" y="281">Runs Rill 1.5</text>
+    <text class="name" x="420" y="244">Benchmark PDF</text>
+    <text class="detail" x="420" y="281">Private report</text>
+    <text class="name" x="696" y="244">Juniper Ferry</text>
+    <text class="detail" x="696" y="281">Listed in §13</text>
+  </g>
+
+  <path class="red" d="M44 324v51"/>
+  <text class="caption" x="62" y="343">§7 bars sending the PDF if it is meant or reasonably</text>
+  <text class="caption" x="62" y="376">expected to help the listed client benefit from Rill.</text>
+</svg>

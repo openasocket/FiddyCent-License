@@ -1,0 +1,11 @@
+{
+  "project": "Rill",
+  "release": "1.5",
+  "licensor": "Rill Workshop",
+  "repository": "https://example.org/rill",
+  "contact": "licenses@example.org",
+  "entities": [
+    "Eastmere Works",
+    "Juniper Ferry"
+  ]
+}
