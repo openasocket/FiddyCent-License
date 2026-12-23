@@ -6,6 +6,16 @@ FiddyCent is a restricted-use source-available software license. The license set
 
 [License template](templates/LICENSE.md) · [Worked example](examples/rill/1.5/LICENSE) · [Adoption guide](docs/adopt.md) · [Illustrated clause map](docs/guide.md)
 
+## Why FiddyCent?
+
+We named FiddyCent in honor of **50 Cent** and the way he moves when it comes to **Sean Combs**. Plenty of people can be petty. Few are that devastatingly thorough.
+
+Our version of petty fits in one sentence.
+
+> You, specifically, don’t get to use our code.
+
+We spent **two years** working out who counts as *you* and what counts as *use*.
+
 ## The benchmark PDF
 
 **Can an excluded client get the benchmark PDF without ever downloading the software?**
