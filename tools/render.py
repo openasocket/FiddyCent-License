@@ -7,6 +7,11 @@ import re
 import sys
 from urllib.parse import urlsplit
 
+if __package__:
+    from . import managed
+else:
+    import managed
+
 TEMPLATES = Path(__file__).resolve().parents[1] / "templates"
 SCHEDULE = "SCHEDULE-A-FORBIDDEN-ENTITIES.md"
 FIELDS = {"project", "release", "licensor", "repository", "contact", "entities"}
@@ -29,6 +34,14 @@ def plain(value, label):
     return value
 
 
+def validate_entities(entities):
+    if not isinstance(entities, list):
+        raise ValueError("entities must be an array of public names")
+    names = [plain(name, "each entity") for name in entities]
+    if len({name.casefold() for name in names}) != len(names):
+        raise ValueError("Duplicate entity name")
+
+
 def validate_release(data):
     if not isinstance(data, dict) or set(data) != FIELDS:
         raise ValueError("Provide exactly these fields: " + ", ".join(sorted(FIELDS)))
@@ -38,15 +51,13 @@ def validate_release(data):
             plain(value, key)
     url = urlsplit(data["repository"])
     if (url.scheme != "https" or not url.hostname or url.username is not None
-            or url.query or url.fragment or re.search(r"\s", data["repository"])):
+            or re.search(r"[\s?#]", data["repository"])):
         raise ValueError("Use a public HTTPS repository URL without credentials, query or fragment")
+    # Accessing .port also checks that it is numeric and in range.
+    _ = url.port
     if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", data["contact"]):
         raise ValueError("Provide one public contact email address")
-    if not isinstance(entities, list):
-        raise ValueError("entities must be an array of public names")
-    names = [plain(name, "each entity") for name in entities]
-    if len({name.casefold() for name in names}) != len(names):
-        raise ValueError("Duplicate entity name")
+    validate_entities(entities)
 
 
 def load_release(path):
@@ -65,7 +76,7 @@ def read_release(path):
     return template_values(load_release(path))
 
 
-def documents(values, *, readme=False):
+def documents(values, *, readme=False, badge=False):
     def fill(filename):
         template = (TEMPLATES / filename).read_text(encoding="utf-8")
         return TOKEN.sub(lambda match: values[match[1]], template)
@@ -76,19 +87,24 @@ def documents(values, *, readme=False):
         raise ValueError("Expected one embedded Schedule A")
     schedule = license_text[license_text.index(marker) + 2:]
     files = {"LICENSE": license_text, SCHEDULE: schedule, "NOTICE.md": fill("NOTICE.md")}
-    if readme:
+    if readme or badge:
         files["README-license.md"] = fill("README-license.md.tmpl")
+    if badge:
+        files["README-license.md"] = managed.with_badge(files["README-license.md"])
+        files[managed.BADGE] = (TEMPLATES.parent / "assets/badge.svg").read_text(encoding="utf-8")
     return files
 
 
-def render(path, *, readme=False):
-    return documents(read_release(path), readme=readme)
+def render(path, *, readme=False, badge=False):
+    return documents(read_release(path), readme=readme, badge=badge)
 
 
 def write_new(directory, files):
     directory.mkdir(parents=True, exist_ok=False)
     for name, text in files.items():
-        with (directory / name).open("xb") as output:
+        target = directory / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open("xb") as output:
             output.write(text.encode("utf-8"))
     print(f"Created {', '.join(files)} in {directory}")
 
@@ -98,10 +114,11 @@ def main():
     parser.add_argument("release", type=Path, help="release.json with public fields only")
     parser.add_argument("directory", type=Path, help="new output directory, or existing one with --check")
     parser.add_argument("--readme", action="store_true", help="also render or check README-license.md")
+    parser.add_argument("--badge", action="store_true", help="include the README snippet and its local badge")
     parser.add_argument("--check", action="store_true", help="compare the requested files without writing")
     args = parser.parse_args()
     try:
-        files = render(args.release, readme=args.readme)
+        files = render(args.release, readme=args.readme, badge=args.badge)
         if args.check:
             different = []
             for name, text in files.items():

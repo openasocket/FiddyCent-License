@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; form-action 'none'; base-uri 'none'">
+<title>FiddyCent · License builder</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<!-- Single offline software workspace. Rebuild with python3 tools/build_browser.py. -->
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 15v5h16v-5"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></symbol>
+  <symbol id="seal" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="49" fill="#f8dc94" stroke="#79571b" stroke-width="1.3"/>
+    <circle cx="50" cy="50" r="45" fill="none" stroke="#89611e" stroke-dasharray="1 2" stroke-width="5"/>
+    <circle cx="50" cy="50" r="41" fill="#f6d281" stroke="#785417" stroke-width="1.2"/>
+    <g id="engraving" stroke="#956c24" stroke-width=".65" fill="none"></g>
+    <circle cx="50" cy="50" r="29" fill="#ffe5a3" stroke="#956c24"/>
+    <circle cx="50" cy="50" r="25.5" fill="none" stroke="#b38d47" stroke-width=".7"/>
+    <path d="m40 43-8 7 8 7m20-14 8 7-8 7m-6-20-8 26" fill="none" stroke="#523d18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+<header><div class="wrap head">
+  <a class="skip" href="#project">Skip to release details</a>
+  <div class="brand"><svg aria-hidden="true"><use href="#seal"/></svg>FiddyCent</div>
+  <span class="subbrand">License builder</span>
+  <div class="actions">
+    <button id="guideBtn" class="btn plain" aria-label="Read guide"><svg><use href="#book"/></svg><span>Guide</span></button>
+    <button id="import" class="btn quiet" aria-label="Import release"><svg><use href="#upload"/></svg><span>Import release</span></button>
+    <button id="export" class="btn primary"><svg><use href="#download"/></svg>Download ZIP</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <section class="settings" aria-label="Configure the license">
+    <div class="row intro"><h1>Release details</h1><button id="example" class="link">Load example</button></div>
+    <div id="baseline" hidden></div>
+    <div class="fields">
+      <label>Project name<input id="project" placeholder="Project name" autocomplete="off" required></label>
+      <label>Version<input id="release" placeholder="1.0.0" autocomplete="off" required></label>
+      <label>Licensor<input id="licensor" placeholder="Individual or organization" autocomplete="off" required></label>
+      <label>Repository URL<input id="repository" type="url" placeholder="https://github.com/owner/project" spellcheck="false" autocomplete="off" required></label>
+      <label>Contact email<input id="contact" type="email" placeholder="licenses@example.org" autocomplete="off" required></label>
+    </div>
+    <div class="row schedule"><h2>Schedule A <span id="count">0</span></h2><button id="presets" class="link">Manage presets</button></div>
+    <p class="muted">Name the organizations excluded from this release.</p>
+    <div class="entry">
+      <input id="entity" placeholder="Legal name" aria-label="Organization’s legal name" autocomplete="off">
+      <button class="btn quiet" id="add"><svg><use href="#plus"/></svg>Add</button>
+    </div>
+    <ul id="entities" aria-label="Excluded organizations"></ul>
+    <button id="anthropic" class="link"><svg><use href="#plus"/></svg>Add Anthropic, PBC</button>
+    <div id="diff" hidden></div>
+    <div class="row badgeRow"><label><input type="checkbox" id="badge">Include README badge</label><img id="badgeImg" alt="FiddyCent · source-available"></div>
+    <div class="row foot"><small><svg><use href="#lock"/></svg>Runs locally in your browser</small><button id="reset" class="link">Reset</button></div>
+  </section>
+  <section class="preview" aria-label="Document preview">
+    <div class="row toolbar">
+      <div class="row"><svg><use href="#file"/></svg><select id="document" aria-label="Select document">
+        <option value="LICENSE">License</option>
+        <option value="SCHEDULE-A-FORBIDDEN-ENTITIES.md">Schedule A</option>
+        <option value="NOTICE.md">Notice</option>
+        <option value="README-license.md">README section</option>
+        <option value="release.json">Release JSON</option>
+      </select></div>
+      <div class="row">
+        <button id="raw" class="switch" aria-pressed="false">Raw text</button>
+        <button id="copyBtn" class="icon" title="Copy file text" aria-label="Copy file text"><svg><use href="#copy"/></svg></button>
+        <button id="expandBtn" class="icon" title="Expand preview" aria-label="Expand preview"><svg><use href="#expand"/></svg></button>
+      </div>
+    </div>
+    <div id="viewer" tabindex="0" aria-label="Scrollable file preview" role="region"><article id="paper"></article></div>
+    <div class="row status"><span id="fileName">LICENSE</span><span id="fileCount"></span></div>
+  </section>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="row"><h2 id="guideTitle">Release guide</h2><button class="icon dismiss" aria-label="Close guide"><svg><use href="#close"/></svg></button></div>
+  <ol>
+    <li><b>Identify the project.</b> Use public details for the software you have permission to license. The contact issues written exceptions under §9.</li>
+    <li><b>Choose exclusions.</b> Only enter approved names. An empty list still leaves restrictions on training, sale of copies and sublicensing. Check relationships and indirect benefits under §§3, 4 and 7.</li>
+    <li><b>Review the terms.</b> Select a document above the preview. This license is restricted-use source-available. Review third-party rights and hosting terms with counsel before publishing.</li>
+    <li><b>Download and ship.</b> Include LICENSE, the standalone Schedule A and NOTICE.md. Preserve existing notices. Paste README-license.md into your README and include the assets folder if you selected the badge.</li>
+    <li><b>Keep release.json.</b> Import it to start the next release. Use a new version for a changed schedule. Keep earlier releases intact. Nothing is uploaded or saved automatically.</li>
+  </ol>
+  <details><summary>Font license</summary><pre>@@FONT_LICENSE@@</pre></details>
+</dialog>
+<dialog id="presetDialog" aria-labelledby="presetTitle">
+  <div class="row"><h2 id="presetTitle">Schedule A presets</h2><button class="icon dismiss" aria-label="Close presets"><svg><use href="#close"/></svg></button></div>
+  <p>Reuse a list of public names across projects. Importing adds new entries and keeps the names already on your list.</p>
+  <div class="row"><button id="loadPreset" class="btn quiet">Import preset</button><button id="savePreset" class="btn primary">Save current list</button></div>
+  <p class="muted">Preset files contain only the entities array. Keep private notes and exception records separate.</p>
+</dialog>
+<dialog id="replaceDialog" aria-labelledby="replaceTitle">
+  <h2 id="replaceTitle">Replace this draft?</h2>
+  <p>Unsaved edits in this window will be lost. Files on disk stay unchanged.</p>
+  <div class="row"><button class="btn quiet dismiss">Cancel</button><button class="btn primary" id="confirmReplace">Replace draft</button></div>
+</dialog>
+<input id="picker" type="file" accept=".json,application/json" hidden>
+<div id="message" role="status" aria-live="polite" hidden></div>
+<noscript>Enable JavaScript to build a license offline.</noscript>
+<script id="source" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+@@ENGINE@@
+@@APP@@
+</script>
+</body></html>

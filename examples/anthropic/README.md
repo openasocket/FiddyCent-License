@@ -6,14 +6,16 @@ The exclusion comes from §§2, 4 and 13 of the [completed license](LICENSE). Th
 
 ## Start a project
 
-From the FiddyCent checkout, run the following with Python 3.9 or later. Keep the quotes so the full name, including the comma, stays in one entry.
+In the [offline builder](../../docs/builder.md), enter your project details and choose **Add Anthropic, PBC**. Review Schedule A and the README section, then download your ZIP.
+
+From the FiddyCent checkout, the equivalent command uses the [Anthropic preset](../../presets/anthropic.json) with Python 3.9 or later.
 
 ```sh
-python3 tools/prepare.py build/first --deny "Anthropic, PBC"
+python3 tools/prepare.py build/first --preset anthropic
 python3 tools/render.py build/first/release.json build/first --readme --check
 ```
 
-Enter your project name, release identifier, licensor, public repository URL and contact email. The tool stages the files in a new folder. Use another `--deny` for each additional name. You can also edit a copy of [release.json](release.json) and [render it directly](../../docs/adopt.md#render-a-saved-configuration).
+Enter your project name, release identifier, licensor, public repository URL and contact email. The tool stages the files in a new folder. Append `--deny "Legal Name"` for each additional name. You can also edit a copy of [release.json](release.json) and [render it directly](../../docs/adopt.md#render-a-saved-configuration).
 
 ## Add Anthropic to an existing list
 
@@ -21,11 +23,11 @@ Use the previous release’s configuration and a new release identifier. This ru
 
 ```sh
 python3 tools/prepare.py build/rill-1.6 --from examples/rill/1.5/release.json \
-  --release 1.6 --deny "Anthropic, PBC"
+  --release 1.6 --preset anthropic
 python3 tools/render.py build/rill-1.6/release.json build/rill-1.6 --readme --check
 ```
 
-For your project, substitute your saved configuration, new release identifier and a fresh output directory. Review the complete list in §13 before publishing. Keep private reasons and correspondence out of the configuration.
+The preset keeps any existing entry with the same name, ignoring case. For your project, substitute your saved configuration, new release identifier and a fresh output directory. Review the complete list in §13 before publishing. Keep private reasons and correspondence out of the configuration.
 
 ## Copy the notice
 

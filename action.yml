@@ -1,0 +1,42 @@
+name: Check FiddyCent release
+description: Verify rendered FiddyCent documents and optional managed README and badge
+inputs:
+  directory:
+    description: Project directory relative to the workflow workspace
+    default: '.'
+  config:
+    description: Release JSON path relative to the workspace, or blank for the project default
+    default: ''
+  readme:
+    description: Verify the managed README block
+    default: 'false'
+  badge:
+    description: Require the canonical badge asset and its managed README link
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - name: Verify release files
+      shell: bash
+      working-directory: ${{ github.workspace }}
+      env:
+        FIDDYCENT_DIRECTORY: ${{ inputs.directory }}
+        FIDDYCENT_CONFIG: ${{ inputs.config }}
+        FIDDYCENT_README: ${{ inputs.readme }}
+        FIDDYCENT_BADGE: ${{ inputs.badge }}
+      run: |
+        options=()
+        if [[ -n "$FIDDYCENT_CONFIG" ]]; then
+          options+=("--config=$FIDDYCENT_CONFIG")
+        fi
+        case "$FIDDYCENT_README" in
+          true) options+=(--readme) ;;
+          false) ;;
+          *) echo "The readme input requires 'true' or 'false'." >&2; exit 2 ;;
+        esac
+        case "$FIDDYCENT_BADGE" in
+          true) options+=(--badge) ;;
+          false) ;;
+          *) echo "The badge input requires 'true' or 'false'." >&2; exit 2 ;;
+        esac
+        python3 -E -s "$GITHUB_ACTION_PATH/tools/check.py" "${options[@]}" -- "$FIDDYCENT_DIRECTORY"

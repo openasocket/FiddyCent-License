@@ -21,6 +21,10 @@ Verify names and scope before publishing. Keep evidence, private reasons, corres
 
 ## 2. Prepare the documents
 
+### Start in your browser
+
+Download the [offline builder](../builder/index.html) and open the saved file. Enter the five project details, choose any exclusions and inspect the documents before downloading the ZIP. Extract it into a new review directory. [Follow the illustrated walkthrough](builder.md).
+
 ### Start with the setup tool
 
 Run these commands from the FiddyCent checkout with Python 3.9 or later. The tools use the standard library and work offline.
@@ -42,7 +46,7 @@ python3 tools/prepare.py build/next --from build/first/release.json \
 python3 tools/render.py build/next/release.json build/next --readme --check
 ```
 
-The previous files stay intact. To remove or correct names, edit a **copy** of the configuration for the new release and render it separately. See the [Anthropic example](../examples/anthropic/README.md) for a complete project notice and an example of adding a name to an existing list.
+The previous files stay intact. To drop a name, append `--remove "Exact Name"` to the preparation command. Use [presets and history](releases.md) to reuse an approved list or compare versions. The [Anthropic example](../examples/anthropic/README.md) shows the resulting project notice when you add that company.
 
 ### By hand
 
@@ -93,19 +97,29 @@ This release is restricted-use source-available under the
 before using, hosting or redistributing it.
 ```
 
+### Install from a reviewed configuration
+
+On macOS or Linux, the [project installer](install.md) can take care of the three documents, the release configuration and a managed README section. Use a reviewed `release.json` from either the ZIP or the CLI. Run the preview first. The installer will flag conflicts with existing terms.
+
+```sh
+python3 tools/install.py build/first/release.json ../my-project --badge
+python3 tools/install.py build/first/release.json ../my-project --badge --apply
+python3 tools/check.py ../my-project --badge
+```
+
 ### Optional README badge
 
 [![FiddyCent · source-available](../assets/badge.svg)](../examples/rill/1.5/LICENSE)
 
-Save [badge.svg](../assets/badge.svg) to your project’s `assets/` directory. Link the badge to your completed license so a reader can check the actual schedule in one click.
+Choose **Include README badge** in the builder or use `--badge` with `prepare.py` or `render.py`. To verify that package, run `render.py` with `--badge --check`. For a manual installation, save [badge.svg](../assets/badge.svg) as `assets/fiddycent-badge.svg` in your project. Link the badge to your completed license so a reader can check the actual schedule in one click.
 
 ```markdown
-[![FiddyCent · source-available](assets/badge.svg)](LICENSE)
+[![FiddyCent · source-available](assets/fiddycent-badge.svg)](LICENSE)
 ```
 
 ### Package metadata
 
-Use the file from **your completed release**. Remove stale license declarations for the same material and verify the archive your registry actually distributes.
+The [metadata helper](metadata.md) previews the fields below when you add `--metadata` to the installer command. Use Python 3.11 or later to edit TOML files. Use the file from **your completed release**. Remove stale license declarations for the same material and verify the archive your registry actually distributes.
 
 | Ecosystem | Where to put it | Entry |
 | --- | --- | --- |
@@ -117,7 +131,7 @@ Use the file from **your completed release**. Remove stale license declarations 
 
 ### Verify the packaged files in CI
 
-Keep a copy of the framework at the revision used to generate your release. In your build job, extract the finished package into a temporary directory. Run this command from the framework checkout with paths to the release input and the directory containing the extracted `LICENSE`.
+Use the [GitHub Action](action.md) to check the installed files on pull requests. Keep a copy of the framework at the revision used to generate your release. In your build job, extract the finished package into a temporary directory. Run this command from the framework checkout with paths to the release input and the directory containing the extracted `LICENSE`.
 
 ```sh
 python3 tools/render.py ../my-project/release.json ../unpacked/my-project --check
@@ -138,7 +152,7 @@ Before uploading, compare your host’s terms with §§3–4 of the license. For
 - [ ] Confirm rights, legal names, repository, version, contact and intended distribution channels.
 - [ ] Inspect the actual archive, preserve copyright and third-party notices, and check the embedded and separate schedules agree.
 - [ ] Check the README, package metadata and any acceptance step point to this release.
-- [ ] Retain the exact release, license, approvals and publication date together. Keep internal reasoning and [exception records](../templates/EXCEPTION.md) private.
+- [ ] Retain the exact release, license, approvals and publication date together. Store internal reasoning and [exception records](exceptions.md) privately. The register uses plaintext JSON with owner-only file permissions.
 - [ ] When a name changes, issue a new release. Preserve the old package. A separate written revocation under §10 follows its own process.
 
 [See what changed from Rill 1.4 to 1.5](guide.md) · [Back to the README](../README.md)

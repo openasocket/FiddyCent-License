@@ -11,3 +11,8 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m unittest discover -s tests -v
+      - name: Smoke-test the composite action
+        uses: ./
+        with:
+          directory: examples/anthropic
+          config: examples/anthropic/release.json

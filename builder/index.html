@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; form-action 'none'; base-uri 'none'">
+<title>FiddyCent · License builder</title>
+<style>@font-face{font-family:"Host Grotesk";src:url(data:font/woff2;base64,d09GMgABAAAAAE9IABQAAAAAwBQAAE7YAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGoI0G4GJMByIZj9IVkFSgUUGYD9TVEFUgQ4nJgCEPC9gEQgK8FjYYQuDcAAw01ABNgIkA4dOBCAFh1oHhy0MBxvNsCXsFmO3g2H/U/3DJtPNnXI7KOXR/NBIhB2cpDj7/+9Jx5ANrA1AfGUgRKOQl5WBAgMh9J6abuw+3T1748nqLJs83DqYzyfRgoooBUoySTOG2EKZ4RDb34ub+A6aVgtCOXIPXRJc/fl34o82938f5BfMSU8yY24EaEm6TfOs9ViWFkQQTMmhKEs9CpclwzQdpux1f+Md8O1iLmW50lykJV2+5gxsG71zXpJE1FpUVvXCAbO7J8WgGZT6Uw8AQr6QIDSHR5ofaJv/3t0RHlUKCEeIhYGJis6eC9m+c1W4tcu259pFuchiLfYi2/8Xv3V4nLN/7eYw2BzYIdqWWpqmlqZppIm3Th1osSItWmBmcLu/z2564sZOfWfmRMBaOnv/If5EAqrEOHTgosihJKGBpABq61ABa0LZm0+nfWKTcEbSCMmWCULOrQ8Bujjzob6iuXdV/4FwAShk/v/lAjvv/ho3KVWo0KQIi7IAOjP/Olc9R+DdJyRtEZEgIhVR8JoPMyxjTRDV+det72+wEcTHbV3bbcscZrept/1aio8YDwIeJEKEGDdiiA/qtASWgRKn5XtgXn9dLlb64/ojEBcwYbMsy4L/OUbWr7ro0BI8PqWp7w1kAeCH09d30lnyHFljwFB6sv2zugguAoUNQuWTf96/XUkev+2vBRKHnIiftdz3Hg7Xf6Kee8YTUwqUAmVbngJNgaZALryV1tVLVrIrOV8aRfWHqSXLhfH7z6k/I1nJOXOlIuMDRzLLKQBrK68LjKv2A67CR3PbKqFQiZREabS+TladqGJy//t7U832PUGYA88JcPzOS8ePq+AwvXh2LqpYunf7N0DYxZLGAlBYgsJpmXwLButD5OkgUgEgoRkISomS46XMk1P6AHFzYPDMUrrkFGIVUuhzUbooXVY3Lp07+/8//V82+51/VygttJ71uRQHwr3nkF94jAn33ZB/ORxKfz8rlB56DzWhlC4cQpU6telxowxyhB0lRwg9wpvxq73T5g1zqUbH+Fakohxs2lLGR3mWvcs/lqU0o2OEDShsXAi+X2lSd6lmDygAh8XQgGlPGkZH319Snn/9Eo0ypTKevZVbOXfvsXPRm9+Ar8OWgAAG4pu/tPckjtBJpgKFKK1xiBdY7/F13L9jWd+HPX+miRMzcfsd1mEpIqWIiJRSS+2x1wnpKuakoB99SJAgx7GUpazvRD8rd61bKxzhE4IxxgghxEM8TG60owVJKp3pc+BfBB2chZNYEOfvM/LCh4REkIQCUlFBPjSQLz1kYIECBEJWYZCNDYoUDzlkU+goTaGPfgrDDFMYbZTCeJspTLXFAtNtt0CBQqRipUjl5iDNNx+hUSN01VXojjvQPfcgRABHgDUQbaoIdR4qVqLMWWlZ1iAC515Ca6g/PANk/WWVFWt5J5U2UFu24/rRYAgrNqk0WkAILkcAAVaxSKecurZ9LpRt3z9+JJShAFNLgSC2Hh47EtZ3RR6UAW1ZmOTtWxKBWb1xNogVjQUEF1Yd+LBSTQqh+RB1eW1kzvR6uwBm20Li/vOJVolvQK97u1U92q1d31Ut7+QOqavd6mxSQ2uuuuKy8dfe5m4a487ebM/aLElRpic/vdI+mXHE2te/lGplIsmKWt+saWVejD8xS0dxfmnvvE1jnXA+NLdKRLX3HN/bDx89VI9MRN1ogC3/4N6vQ37vXjHTys7A3bI43SN3y1CZpu0QlTd0/g6uds9Zvv+xc/qwp6v+1dqOeQkvHA2TpWmaIz9VW7HEv0Iz/xbWRwfE+FbavGlE121vhSFI74rhm0YZ23UsInwLz5dQI3/5SFyh5UwfHboX3rW1SzTvom3t4rrzV2fKv6f93r8989pz9FQJi/1Fq+bELSnwRlQkLICao12kOV021dYtMUlqG/pGh+1B1KVowj5/tGwycYbQGl/P46OfTxu9nM+MGig1hABMRBGLvIhHYpJA7sxrYGExeII2D6ET9g0YNjZAiozUShgJFKEEJwFE/ag/uTivX/eI6+/DI7hd3YjLtp1C2jwetkZ3AMNXVyhR047FHkzbziA/JMZj9SmhbhOBCy9fnYQCdm1hCjL1+f3yMyj2BIWJ0g/HrTJXyUPNTDfpE5fhr1Zi2Won8KkDWA45jOekkwTOqyeEAkGYU0qRHN0D+4BYSpxgfcyUfNqcSi/hLFzGrSxscGvrhGfjXjQpKIwjYZTGwjhJInVn2rAr8L3lJ12yE/+cjJ2O0rxX1/kWBdpSUgNkvIfMkd4gB+b8wiBSLk4r7fuJpBqt6WZ1tw6f+EuVuBvKUnyF3M15C3eX8F484BFv7l3Gtm6k52+EI53RpQf3f8T2ajubPr0gwvJaeN2dlaLCmrgI3sJO86y47SUIwdxDTyUqmByJtK0OBJJavH49Wp/ePflIi+yKUzUfHF4mZX+0SJsPK4oGsCrPNhXr9ryNepBr/N/H2WKJ+mIumjbSKgz8ql6cCm+ls/Ror5b3zS5IH/lS8QDM0Yqwm7aN+zJd022BFmZ/ll1DiwomtB73mDTS7z/7f/zDFky/v8B6gO96WeNQCz2yh2wyqaFjzE5VWyIaUHBrmKB4N+TeK+iV22nJN6Cg5ALk5RGXfLiM1onaeVF3h436giPZH6zk/TNwZBPeLM2L0ItlbRXKI5Zbh7VslmSE6ehGm7Tt510flGv02OgUb6o+2VDxN+U0MpMXkMqsDWyVfdaU2/zKfiiQ6zFEuFqNlztjSPFCNpZjyyqy1tNxWMb6TYewkpbleVvncZ7FrhzT82n+3u6QvMvPsLtP9Ndt9RIIzvZWibwDtBqnuZr96ePEGh98OzrChCc8AgoTG8dYY52P3+XbERvrITzhmfK7WI1TNOUYcXuVSGe4FZHFQTjAXdCy5U0jH9Qw3418/sc6oXpdapjJ6gccvPWi81UxkOct7sPe9XWJScnoco6qHmH5o5HMOdhNzj6I60OZISMYH2VEKIMdMa9etHn+k5k1jXv2A9pp3JCrwzw+nbyI8mnZB3K8PcfqlJNey/Bpznsy2I9dEdjHdD/oa82iP7q7renHNtFz1rJWLpiwnokMLxkXWoCbdr1aL1MMnYnpNhhzn/DAHGu2RGVPns1hI7Feiay+zBfnntbzw7u15mPbCbfK7KBHyt+0IBRtK/Fo/nolbEr678DZbvRQQXTWCISt0bOWbkubba34+JARwIiSz0DewO6sTRD/hwhzSwaxgCURFgkFIRUVGR++5PT0fBiYqPkJ4ssqjImNjb9ITmodpXl0yAkatFnK7U4Y7m6njDTvjFHuddZoD6o3hlIrCFFIJAIHB4FGMxARIUhIEGRkeOTkxBQUWFRU+Hz48KKmJqGhQdLSEvClhxgMbwYGUkZGAiYmbGZmvvxYCPgLwBUoEAoShCtYMGRlJRMihFCoUHJhwnDY2IhEikSLEkUhWjxKggRqDg6ERIk0skiUsvkodRS2SK6IZTpLWaCXNIU+shRcchYbol+1oQZUGmbQUsMNUxhtjMJ405aYbLPl5pnP2zEnqJx2mpKbm9I55yhddJHeJZcwLrtMr0oVhoeHVo0aWnXq6SBUj6IlhAhgCx4vBkYKPDwIhJKICgvYAKzhjY0kAWAnGgc4Ro9GI5HALlIMLrAZWEuDOheimRXlxSaxIkHdyFw68rEngI2gfgkw7a24YAMyLa5A8C88431yJ9j7EQacEDjAzM/5M/pVxZhRwIXhvxsOG3nD05oHqrsYrv7v2saqWT0R/Z/1TVrxa/V8X1+DnB/OQqefddhKN9kVf4yRRjL6harQEpSll+n5eqoerl3QXmOkdt+pX9pNrUJL1QI0Xf24yl7zA6XgUvTf+YrwQiNNUuBSC01SoGCtT3E5/eQxjFVGMoeyUJX846dJSg9vpElSvlp6lvuiw5qyBCAokN4vvX6vnJwQDdfOX0vz+TyaPrlq0MplK/oss5ZJssHCvrAsuB+TrGbeckD+u8+jcuR2bEZT4kNcYBUjLrMU9TJluWNkpuAzMu0yB+S/drvxZLc7Z6rHKlSitlapBjeUSab4jKTLM1o60P0jEjrTtwwdIxMzPxb+AtpAckGCWYUcDRUgjE44W0TcRUZUhuj3oxiJZRcn/s0J726JdHpZq7fl+hB90U//1qVGngEGGmSwITF0Z1gMV+TLCCONNsa4drwaWT99/AKCQrbtvG4ookwW0ONYhQAKRC3KsWCsA5MWS0mUoSIqS5WaoT64FrRFx37olwdk0JBhIxePutohxsNaSrDAxsHDPyqlMi6noKSipmm1RM/AyDRsRGchrLCxc3JVxN40CMaIProrFT16XmuGLLV7IgckAPJmjDE4Uy0WJdd+fQs5glsCCxsHDz+kexuGFpJrY4gOp0YyCID8F1THIAMwSTEvUUo17Rljk4imRLOiZdUabYoOfb4rOJx3DznV3hi9x1gfS4WFjRPcDg//t0gVC3ZNJ/QJQzEyJRvSaLHVs7CysYcTrsEbnc/8Am2QhsqkTY85cTaEnR8cql4VQohOWrTpKJ2Da86rv771WV3YnU9zZlZlVbwqhBBCiBoihIhACCFE5zaohQrJmSliPRSxPyGEEENQwkmOpePYnY5UIAOQz6MYA3QHSQ3IHGPcofqkPovmiTZFx8l+J+mi+BXdGsaUccVSgiVsnKyL0tEKoYiY5KhUlmE5BSUVNQ1t6CahTxhgZGo3CsjCysYeTrgGL/WZXyC2ZWeh3VyH5yPtIAByEQoxmU4G969WeSb+9VYtrocJanxcqQdRuIfLZEDpC9LubpwuJVjGxgnuioc/CIkIYpKjUrfKoJyCkoqaJutyI7m+7scOoQ3nnJNPCi90668fw8qvpFkNFYwmk4keDPPd0ASbHS1Ea7SVdlU8DDAmHdHr6OuGfrcOYNCQYSPbUZepdiO/DIPMKIeCkoqaptWadPQMjEz7G2ILWoqVjT0ccHId9ahe7OMXEBRqt+nO4b7IKjTAECQQcjIKzpuKEUIKgFD5fqIYRl3qmMdSYWHjnHAtmif4yin43LFBGkIIESGEOhVHGqIpYVWSEGLos7ECk7OU5YQQQsi7ID1ZVSOY4DT294VVgt3cxu5UJIIMQJLaObxUiYzxrLLItFpcbj4e5V/ULg23QOw4/zZjCIRQZzz8VkhFxCSD1ChLyKGgpKKmSTySMPwMJrm5gMGr+YpfIOdfApkokYOzn10HnvQdLcIxbZlWoVLVtjqMzmCUXuSdldTvswEbNGTYyK8ZNeXfrBJN0zRN06hGKS1qa1gS1mJjHxzcyYlr8Cthx+wd5FuFqC1AAnEempNl2IoNtsUF01BKaeqYUsoYY4xllkndJZCuu5s/1njd9S4lkBS6rifu0O92nNHWd+vt5rs4R2y63gyMTCysbOycXNwdfO0OOh/lyoJFh5Cc+Cmcz2TBFQfmNH7xSrejcqprDGN8n1FGLHxSEkCSvVGhqFRUqVS7WQ/nBzEnR3vCpa8DjDHGuHMr5CJikgSd5/bFVsuJjnOeWH4TkSVhNRs7J9cizqv0/SFHh71p7P8w6O2R380Lp7AfwlrE4qdp8T7kk9Popq9plEU+8CISfd1z95dbpcqcTz0RyT5SVdLvzFZ2+VT+5O5iCEG6Rel81WAD6PoaLVnMU4tgV5smGoEQQgjf+v14IG4uz58hz5anz1AZliwpQAiEkHOS3ntd+T3qpbwjPD4+8VnxtR++2W/iz6UwxqXYU8VNq1wPFEelxhvnDeYqBdayO8ScTmrsH/mMrzV+quTBOnTvbTzYsojBFE6HD/2z75FaMzv+Gl20OMxhOWLxtOPzaVOGZo1urv78rR/oE7S6qK0ytcJaWaqipomWRJuSmdvOqIZOQxZyUVBSUdNstdZMs1qtHSysbOzZHOt47WwScZ64LNd5xE39uvofakAFeiU7Ma48JmDMRCAtsjP6OI/40zxLTWQ+tnghhBBClfjyRnIj1mV+LJYWi4WlASDnHp5we04u49of/NA+zcNUCiaSb5JHe6U5K5XTbEDTbj5saPhrvweF9YjFtwkNCOid0Fw5DhYjaHqPvzrelcLwgNc2ZZ+tZqQY5P+PqLCbZ2d31Oi7r68nH1L/qRRig/tIuGrxQVypcu42GlZMPFJs0wGVKv+HRSnVlxrcpRRmrqj7YU6UXUiZSLH4v47FSFW6UjdCOyl9QyrdlmUA/BGvzEaQP65RyXHcSL73Xnqx2Ww2m61uFHhdfRYBXtYFwTypdMaZEO9pxr6rYaQxsdUi+HRuwyKSzefg1DMOgHCSOvTL3BdURnDfPggtgha6+8UKTC09UUid0qXTiNRdvspv1PPHCXXj83qSJb/i6l1iU+Uxn+h0n/PDJV2TVSoVEiW3o47hWcNGcGXAs2CqbujkO3tl18pqlUuRfZ+m6H7wxEGZlmiJGdUUSuT7mPXZf0vFgCxVaCTs9lUQ6XfIAOQuihicvysVlkpU9dXaZDM08WaiZS2tdGRRX3eui+BytxZe3c1jfl8CCxsnH2D5vaOVETkFJRU1zb7WorPqEwYYmYYtbiGssLHnBLB0tF7i4xdog3Ko3dZ2SsrPlf+/Sy2RrnG0xrGdJFs8xQtL0MQX2SY6EQCBYyBTAAhpwEy9SzBfgtFSqREtVHYtoYG8DUgBD4FAHCiKf67MM0dJ5P5YR46TQAMNAIkAABRZMRgMBoPBJQEAAIACgGc6U1BSUdNkuX4azGQZK1atWc9HTDeC2Wc0AMAYrCdjCRCZFcLHyRv8vKt8IWGsmDGd8Dqf6RKWVpBZcXKIYIkoDiW1OsBYHj6KC91VzaF/zEV0ohmu+hgcJJrsiC68miae+evhH8UIgJk39XVD92mcsUNGaeMTydn1BMlOFSTf1Jbe/svZkfupQR1LDl4b6jqmrRSY1Yb911dPYtf//63JqiUUpaRSiNefUXfuEWniYheHEplDPgqbAEegjx2oYdT/VBqps/Nh9Y9r4CF1iowQglFNkiRJkpzknHPOebj8ZDabzWZzM193edZB9SwIIcZBjUajsfFx5nuDP2t16+GOxDB4lqu/5xR0Ysn5m5NTqyUcPNFZgQqkJrNhOI0SrcqUUg2K8bl8h0vEjPFr7PFBRPZuJW/US48Dhvz+qosVBbKRaFditRp5YjZTFVBSJJbTXVUcKBKiEJJeV7QHoEK2QowB7qF9aqrLsSoB5Xs6yHj+tny46GpCCCFWEoK9vb29vb09wACAHrZ8BgAAduCfgIdlcFJXna2ohlmgJt9RrTq5bAyCJJKqPvEy9p0dJm8/Tk2ghc5qGk6bbePmH0Zpk1ODszFkbjKNIpUS9di/K71Kils1CENobIna6rHNgRNjjSwxTm89iwuVq+jSSJhlSkcW/VuV3GFu5fCxPy90wRIyydQBXxoZmUM4HSK+zBBpGaSncjJyS7K2hCT1m5osxXMDJGDjp8dKUN8IJQHlL57Tnc0XQTSvuzAKxL/YwzzAkz+QywI8P9KdB/YXH2zq2E0e+Lg+jk+MgtaMZRSoyS7VFpKcfWj7tNWd64vr2NQCfsyFBETtqT5kTdrFhWCq83ACH9v8V24xD8EEIQYCmjFZjKedyZZ2cj2gzIRIhFT9FPpR5K1gPXJ8DoW2lKwLjSAiKDmgKMgKY3DYb9pok80c0Io8N0/A3FsEQrJFVmlqlWarKNAHUtYiHbKUm4TYKrFssTUEI2B5hSWaWMlz2Bi4gRC6TennjNcnToQJxZBCNVwhWAMyVIvujTzkajU07mnc1bhDbT9OO5HmO1IyKe2TC0GaP7Rs0YlpWxoGY1u2MCkw2N1gZZn4WBVzr0yEtH4OmOdIipUFQ61QOuCAw6QMywubpPGReXoUex5q0UhnFnlopnCOBKgVaekuxPrWRInTVTeSrDhlhVSVuUEmnDkH5+WGoWKAGmBwiEFHCppd7mpc/d1mbGIEMz5QDFIKQjJkJoFR0hN+CyX67ZDpWHzwad9/Iy4kjcMsC7b1Nx8xFf73dZ0WnhWhsWKBHrYb4Kb8dckyeEGgLSyKpAggKgXgUcAT0rfZzT/OXHiAYHgr+efjgfE84w8APAfIj9zAASTs2pMBW3CAI4j9R4eMRwA/or0FlW8rIbUgMVL5JCkANs4KDKCIVIBeTNZJO/4o7tTZbpXd9K7aYHgB+6MC0JGNzbkxIsy75vEmwafSfMTSF3Ii0hzzyBxZKtfcwq3kIaoI+Fy4EmERgkCYOMmSMrbY4TotOEinVvdhHw8kKZLLrGS2MGpGxxgZCxPPpDN7DQ2GxYajxtVGRUsLazHCxUuRkrXVRfbHlpz17YCs3Hsz481oTz/uL7gXgXuB6QKYTgOYbOD/iebK5or/t6kZauzZauZSAHxzzOxhDjJtjPW9XCfe6Uo3vPsYQOBywF2ARwDPKPo/yIT0iUh/jP7ZfdsudQ66571G9U457YDHtjlmq0O22+Gl517Yo8FZh53z1klNzrjF7bVNdrvjgbseuu2qb65ZwOON63666ZX1NvjdO1fs88s6C1Vbo9Jae9lFixEvVpwEDilwrSRjUGgeLq1JeAIv0bvaCwsIConwmxDXJiopJiElLatDp4ycbj16tRs0bEjeqIL3jDKtaNKUTcZt5jPmYVXOu+iSCxDYgIDk2Gg3B6uSqc44KLAZb4W0ID/8HKQNhcYfGexAMfC+NV2ROnxfeiLnTKaX4Via9cD3x2v2DWQMrLsFW/4DjB2gcwDmiOQcPeJr25X4DIJJcptGJODQhok1sEaMei7LdFA/GonQpDRFpALxCrGnGcmyEiF5SLekPCLSAgQIJl++vjbHTO20o12TKrX/ZGLMtDmxkUrCoE0pQwUbS4A7ZUtZbMzTwZJa6xYYNQXWVQ/dw04BhRE0NpPqG8Wmvso6T4E3u8q1OXyJvEw4m3WAlDV3tj6z1nb28+YRLtatwVl3YPam9T1kZ9ZGPNjXIy/mQ4VpKGIT9ja5LdiIGUUOF09O5yfDhyXjpErgh+C+DLe+rH23UJAapy072L76ygjn1tefn0UYTZFkzv0dcrhyfTmHM7GmI7OdfjiouQOvsM9znoNBqgoY2CbeAFXSqnW99RwbfqWNQaiicLenxkU+9mK3FJCz04Op8FBDbSTQOqO39c4S87hhywkWYSDlFLcn245jlpaLJemrRdLIH7IsVOOPVVNmcssKfQH5TlZUlCskIxzw5zp7yHRSI1waCBMK2C6csiH5WGcnqo2yQzmgUuvvlr3IiDd6l+wZmUGG16zek5ESVavDzGO7K1J4rTiultvCwbbG0r3MYn15DGikMRSs+RcN1WIetBPW09s+DPc1M1oe91plxPZouZPXiD9XrNRyMq2Bp78p+61qm0DNZuWCPcgXsQuFW1qKWTxnP/lZs91+tDQbLYsQuCEaJGbOOuC9Pge0KyCtizLNjORkZ11D5KH0AoLMHwPUD7yGvYJtTYw/mdok3+6lhicR7MF52walXdjmgTUc78WU58ZEFxnhV5VjJh6mevgcLKMiMoNxy6m6EuP/PUyz1BuUKr3D8B71sYvztU+r7MbkVqoe2jjaiF5S4jZfSAounAKDFMsiBPaQuaT+I2cZZE2Map4LwuWNCHmXSRWrTa1eKqYqfWCbHCilPfYoRVH/mJOcqHX2575qWPXMctAF3X23TebRSt1MDO6jL+7Pib/qiT3qCf6Nk+6p+yAZXj4/7vm4+i7tshDp7QPpCmMEyhfn0vwz8Bkm6HdKx41DiIYIWfQtNQtmJRTBGmgLpcVA56ODzMvBdsB2Y3e9Up89EvBOB4TqXtgbBqb3vV12ekCHnrFjR0f2qDHZ4Xd5KydxLHa9Sha7Y/bxClrcmni5V1TBfK+Jb92x474zm/fss2LaO7Ht7CEdcW8t2VdrYq/0dBi0dXhPyDH1uu10jzMQX/Yo5TkRUONI2IY/gTtRtYcw9aOipTzLlb0guh6O4+0FT/6qFeNaTpnKTOSnBc3Rc0UGiaP3ahcMdMFCFdhqMl764+SP2pfks6wmcMJ78YBwxdTfOH3kYUHLe67rCf1x71NwAcKoBbrfjE/JpGuhaqOq7aJv7kmp/2E4a+JQKAo3I5A44krjKqIWzwzsQ/pEf89bsKkFFHNViaxWSp4sFMRgztgTtk8FZmRK3JnAklpvTdyud0VFWKlTqX8elGOg4mJwSbPAclvEenGMVdvVwgH7vBMOSMi4I6v9gmOo777G8UImSBSQn+3nEgo9tsftQ4/w51P3u/s/mWrDzXI995n9X3MPsOaz1pVRUazM0abvrZCuJJP9l9mLXVkqdPWuv2SG08hJMf9p8Nau/WlP7jrE8a95FNIMaMtBYQsyRxr8ASPlqttez+jgd4Op20fuhvYXR8IRFIlIgK8iqnHnI+m7J6qdSQikYao4+0aXUgkY5DtiwBaQU9SeIvIFfHNOti9Hjw7eH9uyxFkGZzyaERg1Y2bWz366nw3o0urZiBHu4x0R5HXsi7eKKQlDhv3voBwITALX9yes/hPNs4q1ma/tWmXJ6DkGReSy1gp3pgMvQp/FqfIZnBZgRCUFoV5RbrZo33a0QhfabVpf1IXizO1NdiZbyilOHR/GS0H+u00eHlSo/tgbkux1MikZukdIBDMZyR5sT1sWL3+kGZtXVtzl0Er6AwTvjxRdD5I6ZNSfzLoBTHYERttLrkHcDnRp5a9Zo26tFsmiqZEdi5q/GG7LWmVGCAJHvQbdcmVurIVzSbqnDQZ1FlezqaDQG1Kd95zUzpi/uzREmVNJqr8zU2IsBVaXXaHPJdSJJ5mI8xzjF57EOPMCRotuKvHoxEet8mI+HFxF+Wf5x0NrGBcaRiT9y/OeAzv9bixOy8AAnd7pnmHM5Ig7OivhSMd3Y+IxTpTefuOk6I3wK5P+s6zDzbhH1Ih0PeoiF07Wt+HLRaZxNXzIUi1WbNltGxuzWOtJdmE2AqVFpQbd5Y44/jxUPepUWEUyV854jIr3gF/+aysNs9HtuPcaCSw44ZGiM3uzwjWIoRiOg60rdlE2Ih9jF+1cmN2xuLHIlRgUUgWFnOS4prtMceUOJYWEVWHFhRN1/FG7fveugqQ/7oGktx8+BsI+MftC0xbxXTUvJmSbKwcUNEuNGF92/qn/CJ+D/TaSv59jVy2yeoFxYrNYu3DswuLw/kkzaFfRE54Tf5rm31714+s3VrxR9t5K4vn/lN/CK4BWOc8p5sWv54yf50JOCbAAfO6fxL5Gg99kNXBi874vHhD1etmEmKPdZvF29JAc4tzuqCjdgO7hJBq1Cx75KjDK6zuWDFySz7u3Y8m+6cPD63p85XQulPAVOWK2owMsPPsS/cHVkm/DwNFR4HM/u+2CsHz+cF4+F58K22Ydswe3M7bdyZRt73Z28FRAu69G8xYxKLOsGwU+9yVor8W6eB0FtvMGz0mGL8oNhy4/I50rnjuyrju0gh72xwJTPLk/k6D3bGEDIztnF2z5APerHJcv/F8YlJ9gTyxhfjmLXohC6NIc1OLTHrNo+5v9L5XXkwS+9RxpOZWohZr/16ZMhNsWzjv3So4bH6jb1HTKpuBybP7Q+nxzZf6iPHf3HoZlZyHLga283NnJtkvyQ07OTuX6SeSSoTxbi3JYcDNHz3Z00DNhBwNbEs7os/zVGvjc7wT7EVMCtZuSOSR0pnbwmQlRIjyikDhT1M3kIUh01nUnPzuj9vX9R8stScDnLg32WYxJ1GZMtVq1CXzJEWbxqSqdh6slHmzu82DUFyIo2Zt4AJhLbH03ClZtWMVbES7WYINCVTUWrYl48wxNRmm6nXbT8YLBTfcbyPgiQvDey9fCkFT9pDaUQisPVnUqD2VYq8bLmRIVYMGeF9GP6M09gJVw4zZ6Kn0ve1+hryMU6uko3Mfem16xggA4l87LH498OiKqF/DHxfl21xyqOH/Id8/hij2HpUfnW37Lhvu3gK93tmx6U/z2/tTEPdST4sTdmBPUrvzqWufJA8y1A9lfXCsGxN7JJPHrhk/JXhy8zcN/06g8LaGptqyGK82tY1nehYite4Q2F52shXNdo8krmxb1rV3qFhk2TcQD9nm4tbklqJ9iS5pyaJde9RLAS9z9kAvi7EnWOpl2slKBxiYlCSsWKB9m8Zv0cQzTJ/yQBQlA+kRqFg+YQEUJM0wQRZ+fmAhPTKyYKBfYi0MWu86vg2I0BcVh6ez51hezZdxkClSW1PgNN0xJ7ixy0J55ko0WUxgl/B+HNSXsEOEq+v3YRMHN8b2EJYctXy+4EOul5FNBj96rMsqOjbQp7mvV2iXzPx63o3VMDXI50BlnQBGYSn+3of3hWzECA+1nVL/eE7qKWZxlaCSkMyZI6e+e7HozM0ZTk5JEFccolsnh53ayLwXcxTF3qMISMUFJJwbFI5DFEoGgOOaEkhETIK+z9gvSiDXSnxtpZqpDpJ/0tGfTCpDVxDa15eZ6ckD7FhaumlSH2DbdRFSn7Da9sagth5cJS35sqPjuJHty2UsrrwMSuHelyolkTfu1JmcUCh1MIUh0KDfSzIoMYXi4GFkg49joLnMJsy06QG/1+ElPojnQlfBjbqLoD5AT425eGE3URMBPFscETlNQZ4pTNBQLG4JCtGM0lb9YAR3A33qGjXZ0XHaApws5XtoZx/vyI3h8CuOseL7i7DN/syvqfpZ0+PWcsiMdq1ldHWB+A8282HRgeUQYlW24/QWVL1bpmaU/IaufMLTKhANyP7MkwEGkGtY/1ZgcW/ngvpKbqeqv3m0JMTARNXjTknaZKT6KRSfYiWPYMr35xsUNiRj4hefva49Wyu/w+Juw37O57WET+ObsN+G8a0edDyF4suIbN3Xd6rLrArMdGwxuaR94aPXkAGLnb01QWvRKQtq8KQDyFuYqqww7ic857Y2P5Wvn7pjjy4OaQ7E71oEerdq6Hu2ZfxbqUKA9Pn+WPXBpiZ1XqrGP7Brbab/8ccwO+o/ux1PhJLPkc4oAX+aR7qV1d8nIvH94XgGFz7xxXtcZyUgVc29npLqiWwU9O7MbTVhUHV+9zBm/e2bJHvPaMHmMc1da7pnIytIUMCqBfd/jZ4bfRz7jReV4crPUqmI0vkm5/cBSluMdEI/sEdswPtFkJBPm9L9dNoztIiy96PL1glNrbWFJrcJE7Cf6oMMZ1zmpIeKNh7tYj0svGrU+44pZH2nWtD5c+4sm2YQf1/ANRgo0lEiTDDXJyfTkBMW3eNeRJjRYEeo5luB51tE5A61KBJntUyyPwlHIksRdloQacGIkLtySLCz5a3p1rxmwTeO+gHW4qV5VOOha/+x65TPrFRO7D4OqEmbYO+474mbYgry+hpIbv+Nv+O7msFDfQcKiS6/3gwXF1QFrS+iDhruKHWbC1jMN4Hc/MeRm2W4CCURj9+ttIVGlRmXN0T4P5hl0P/nGgJty6rw6SNiwrNNqfQGRpR8lq372EHw8SLXyDQYPIB9dl2n1wQ8Flm+LDrdDKJ42mL1G2Jp4d3+PZX3DYZupPWcPZlwZK9/QTBlb70s0MEaXVvCTiIWhSdTL838AdSSXyf3iKdAWkkQt+ulbvJlbQJm+X8C0OxOYPRMc2fDxHAaQ5lFD2COa4MuMoZdfsnb3etXVa2VXb1BeA7Saqt47VqxYo0TTHzWq2VdWlCEsR/w6cEYn0SCCITR2aams3FDRYly8eIFCP9ykEpSLlLYmXc3TXCNQ3Lpy5ytb/pDr/+OUnw/d3w/FL88j8NCcaqBm0+SOypjcNTR472X6nj361W2Porm+HHilB+TTGQIWqz7ooyc7Y3k/N2DpsPRfd5ZokxGWIwjvRkysEM0Z8EpPc0BvCFptxmBAZ0bIUsBm1YNrsYn3UDTngU2sh6ZEADy8+KaY6+LRUbDIxhPTCUxzWG/2goNzYvRKYO7g/wyAo3bpSfO2kvoBa7TceQa9U+GEqCVmHk3x95DVVDWN25reoZtRB69tZFs9tDPTjzB4r9oVoaV4B1UzZLrHmbxWbL3ECRwvOAXRGSXLt2qZeCsVjcZwi4VM1lhFTApEKRRmCD4QZjmhxR4ZhCSuw2D0GWFHgigjSuNpr8OayaPgyLopS+6L8IdDrqHzyXteWpf9+JMDgOJxObMrcSrzbLvEYUGTJoKEO/sieMwqU84tky4cWgB1aocIIY87CzxlGx3xgDDPN2gnOjZO4RPuG7d2J4k0bI1EyPMCJJ6ZvB7c3f+l+3qqcGzQRvZ4HPahIU/ABfu0Ogky60SfGraG9QZZDxnEsBacSNl5FdbkwPcAD48fg8mEU9ssUdYnP6TaTIgtnDPxPBktxJQLPnyStjZJWieZOCLi8FRcJoQsFwqpJRBJlEyJUcbmbsMlia+G2xZjgKWESMOWtm7yugDpykxdr7g7++L9+xQxYKN6adQ+uIHsG7QRnU3Ij7C2kMEgXXqkUKttbyXRBOskIag9e54/Zx5sGTxPT29kqnMVpWoq+z5YjvYDnTrdb329rn6ggjFWOnY4tO86Y/7Wt55b+e0qv02PG6E4cu/Uwjy28tTTyd3auPk34QesgrmbC1vuAQ9P3mb6u1dI2mmEspObT6nr2Fg9Vxeugmp3nFLlr61tjVp52uJAOLuuVv248s5EfYvHsSdZx3aFfdoVx2w33iQpBVwHU6HhGLWm5NsVsGmRd7b6jR7OfGI84ijUAUP7l5TKS0v9N6D3XHbREqWTq4wmcr05cOd+oi569dNPHx58vCktJHs8foGgXdZYBnITWZMthQu+TuIUt3C0MjnCufKPbaQuf+av6XwsURc9+62nDw051pwWlunKQcwaT0UzrPuMWE4LN+mGB7XOj+oMH/lq6/GP6pmPcDh30j/CmFlgnwU3+x9x8jilSiq+dsHR5fP0ZL678vjI0/gyPP8TfDkODYm1l4bYtbeGQOENb4VL90kESeHbKCfHCbTAtWZsHrmKBBsOvZ08ZNrT0+NNkoff4tyewLbWifIRux0sWGL5tKD+EOHxv8GEicW9tTNawcuht8H600m/h1T/+WfRbCa/cXy56s2L1F/5G15ge732M63vn+WkBrHLnhUKT+ktz6Iup/6sLj3VYAe206khSm2BUlhxd0RTTsbhOvZV/SWWLRSYBeQqTjyBlnGzTghUOKMxWnsC1FsdrwVjrwF5YmXtnRt9DXz66lU3P5C/zT1zF/jlFdn8OlkDnB8Rljpd8P2k4hvGoLzrhoRikwFXTVrG5ff2Ag1UDkRsyx5gJiuwfChY+gCQbCUPCPzUBec84ifVYa9uiFpM6nIRcVLFh7MHGe/O6Bmdlg5afero9/4AKxG36dodqK4jbic0PjWuJBw1NbdUWXTcGbSra8zmDXvHra5uejHnGhxDvcftk5aQYhvHi1GSkKI8J7UB8uFs9FLnmA2fnZW/kCtYdv7e079vtLDOrpYzIS+s470tJkhqQAlVrGLAQS9k67ZZewW+QwWIvNOXBnMInHCgcKIfCbxd1+rz6OcA+vxi9CXQNbCvf2HsXX3x+Xx4uObqydLqcas3Q40H7CH7zk1GL8z1Ry84N9GXOycRVn8uF5+T7NvkzFrRflFEc1yUUxz2rubJ70UbpGHUmgCGafzwBPOm/0jADPsFNrVH5k5LJLn9IKnkXtlKJsg4BvwZg8bNcFJHLo6gaAyhhTp0ZMx8SIi1C5kv7ll+rb2+q6Y+8+SO8tYQg/HRDX5tm41lp4iaN6XQCEM9M9wei3LWkp6xwOv224JmbCxYCo8Y1huGYXDXxcYNrf6a1hsbNRCoehVU6tubLZdV+TzS4nc7COYhLAKCBX7Wz3x8OmzAN2rN35E6jT2NsVIAiPGI3KrxOxzOYi/EUggoDJYsFljEnCKLULK95fc1eL1Ptbzxwm0oStLChT54P5vf3wAYnnXr2hAh1mgzhTeaCetsh+fYrMV/v2Ty1rylO9pZcaS7rz4kDluHwdZzixrt011rEtw/oWT3acmc6w6Rf3NrVsp/bhFyEDlw7PrOBjHsi3A9oW1aTVQQq3md3RzvhSWxw2pKtRAuOSDLwQDVsorYVt2IIh27L0BlVstRCzSu/ODaDo8cYLob1eG9a8WCay13LXeORlVf6thyHwIdga/+4omXiZeVT2PVGNCtXkRnbnpGFJ+B0gniGtHK+eKn29PtqakLy3F10nMredgygafvhLp8PvuMFV6cMDBqJXZgySgseSMRoxPEBPDDcuI/k7PgzUsVmibMciGebN644KlLlZomGTxxZP7MwD8BslVX/MLUFqfe18wAQo+eYatDjJ8YLd809ntPj50pi136+Bc6UznPnj1fO13HqtQibNYIYet0TJIEM6wWv4HNopN+MzG2CX5+y2Otpece3OIWAy1C8Fp8f/UZZ73/wfsfnCV9lwHL7yyOEvKB8m9w+8EeF0LTV4f92cP7QfIVpyBwXZ9OV7szG+r5HCcoxyGwVJocWGPZhOL8ZlW1hFydDaqcyAFzM1FYwsuB4JdZoADFsmR4PbFQulvUlw0p3kG4hMR8znBfKKBEqAx1EZH88nTML7NA05SoQJZyJAoBZQf4ZRYoQSksWXx4KIU0d87wb9I4s+NU/1Sno+osUAXkGxZFN7WQfsKMqUHjzI5T5yPTAa4nFr5sFPVfp/q0PtW0b/5MnxWgSs9YJVB6mcH8mRZEDxYKZClAEiZA5NCEBCyIDCyQXCJ5JBxZJi/MQ8wAy5y0dfutIAf8ObeU8cVlwzZgYd+nhcD25AlHUNMHshoNtpEnZAllR5mzoCXJrHxAgZtSCChyJaPp22D5eXIn+DV++gXABYMcBch/cBp0f+xD/uXVypG/qtlQzc+/xLLWSgPyZSuK/MsT5Qhz9Bq5KQP+UWoSwA9h05/Ay+jMfKibJdU1kc77o7dK0dy/vFo5sCPoxgQN+ZcnytFwJOg8a5ZDvED+umpu5P+rcB3z8w/+3H9ktPLPVhT56xJulMsEfEVkG1+qAsYXNGIJr7VMtfEsISOVvyKd90e1eTTx11Vzk9gRSA7kcRT56xJutC7qNRcMjIvTgLzpdYnAe2kS9g53IV81/wWbnyWkS879TIebvAu5y1nnpNVsPLDQyPrCTKJ19tSC4mwdV+EJ7V/i8v+fdO06tnLTt+v1epoxGgcCgaBV+BPQegBs5NDHZvut4Fbvptd+BrAWY5LTM+XZm1f5Vi9C3oDam9WurejxPmgLbo2UMWUsGevH8VE9ro5C27dieIMEzIKlUAtdmBMX91GLDOZiT3ThUByNk3AWrsQNeA49mMcaEsiihAb2ibIJOa1QJdUSRW1oMq2gdbSV9tIROk0X6Y2KhBNFXf6EHZzncTyVC7mcK3glr+dtvJePcDUTzLHMOved3r1fNDIsS8UjealKW1iRxZCpZ2nrrrYoqjHtp0W6UFfrVj2oVcpqz0L2YGZL2TRbZwfsoUf8wn1e6kv8avgj4yPSsS72xvVEnv9lsDzKljSkK6XskWV5OD1ZS7W8VbVTtQWXvchqW51qRM2uc/VzADt7u1VtbaY7ds929cie1AW9qCv766jlvvygXK1Qq86UbeWTSo4yUzmkfAZK8HHQH+SDSWAWWAjWgR3gOPCAW+AP8B/krDmGP4FjYCFcAFfBLfAAPA7PwirYAG/A+/AZfHOMClQZgPDibxn4wS3c8++0HYwfoJf/CV5XnsRU/AI/kj2uiFXTaMvSkWUhWgPgvm5yclGmVU+eH8wqAmnxMB6MFykNkRnzQoEDOS5eBvFFeQ1JcpSxOTMjEDddmZO8pZhLUNs1ni1Ji7icw2Mp6mnhNWnU6KCW2qRlxjC1/4H62Vuqw8VgoSj8hB87Qw3LrteA8h+m1qUHp6R58rpCnmvE4nH4I6meSmXVR00qiD3GDxF0k1Vi2I7a4ez+ha80BT7t+SgNrfP1fO/hHZ3dOQPm8LEeLK8adWt2gIvuGs/ntQBso7ANG1kxp+tpaya61KmFRg+0XV0f/x+5D9UDOtubKGeluHLZGKld2VCgwT+Hxy/TdzO4f2YOlXHQFHUa4xccLS7StMl52WCTYgUV/ml0bi9plz9iR1MUsexl/urlJzWvpKIR7tFuNy1KrCUNqqdqD9vRL96mz/VBX89q6n7TqL859N9q6QfHk3w8fZRj6t71t7zrAswhoKjTCWO2OYThey0hQ3iNRYyEGCEIMUTpT2+4Eq2Bnkdg/tmjmWxvKzvA2wABi3UX7+5gemE/JwpNj8RWpYeD3LKZhAHyhawyXaQZAJCsMjKrAUz2P7sjzYTIQH31Q7lfJrLt2u8WQxkCBTbdvUTwS9/BNjdNgR+BBWeB6omJUW7qqvpiHqtrvhzBvYucN2b6MB78eVNwTGpbXma73KaLAHDWksWZcvDzpjhCXBe29RODns10pwVKjBTea+yqEVWCRvhbuS4v9WaPkqZdcVwxQRPXGJwemG53E+K1uCqmYoc3WafSEldddfnaCxeoyRYG0Lb9WuBZE4WhbrIJNsXH/F5MfwOeSqDFoZqzZVfhhogm/xP2xJChTgWi4dLEBh+DPrj3q5hgiwHhK4CpUBfEP6dd3CNt1kVYYZZLtv3nvCr+Ou28uiSeYOdxuPQ+TH/4Dqhfv0h43V1/mvTb/t3zT/HIsTfB5XMXReQtIEnifVr/cR5FWPAaxffbS/yKFXsmQISN3uTNdcg+/zR47ssJ/IbDqdsrYVK51Di6rjrf6vbvsIopO5l4Cl3TrMF6KYmR+/8W8bbaf+QYIgvsSq3AvpB6BS4WxKxbV11qV8ExfH0K8W7erRzQ/RBeoUgC6ya+2cX+7qyk3Q6DZ6UPJFcV44QS43aOv6NwZWiZqWeToY6cWQYT/BEQzX6Y99TVsvSIUSUVqB/NxZjzcEfzIjMMiy9iy36uqC7ra9PpNKmbVRHbBe/Yg8Ch7t3mRqw9KVVUAPp4M9uyLMCPuiuaU2aU7HLVrVrbpnM1fm1/SpCSph4qZydXItwDf6XwPi43Dpj/0NOI1d6ENEQzMcPPu+sB0xQS1iiLGzk1bN9/uWK5sJjhJiY8yX8v71lKlfZ6IbhMZ6DIDFXT/OwsB7ouGNp6a7o25ENHhNRGzjFCmbiaZsaFdRHeC7GopgV3zTPdLA6eQHvNIPgr8Ul0xHXyPYfH91dNoVuc1XdC6mK2Vq1cPxBK5Qd4QVA9r3TH+GOisYNd3SNFibZAtwWxtEDDo+8SRCnpLSvU9+BT3LrFbMqPGFU2/Pb6p2RhIah4/rqZ+0EzIbxPTBk1XdxT1HHeyscG4q9cyS11SdQ868H+P7kxXJJ/gRmXy7LCkQInIp0RS7hWo8Lf4SuZlkt1pdJj3fOziwz4Rc+Ht85uJItOLx6YYKq1f0PuW1ZGyMdPmCv1CvzARaZjua3U4EPi6iCBD4jVe9GLg3sK26nyx4oXNaFIZ7afP08T18sCg7eJPglTrepkCZROkyKgVKCFgfvfLAtuk7otCqZgbTDwcfn3K27F68VSe7DS43ihMAXmH10sPz6meu46wcGj+tPEHtTee8+lZ8pqBlYV8Ealt0/k/hO7/pCQ7lDY/262jAW0eGqOcc0yg9A3nLboDH3I4Js1L3kiwZ+IDserrvRBWztYtxlBK+ZM5xlBJI8HSH+9ocywhUhCWmK441i6AFaoqyLL2u/Ak8GJcqX0FGizmqdN3jSnFbTyzrZlj7Y0hQ8dKAW7brMvqZrsAHPy2kYQeNpYHxVZhh37tpMnXlFMa0sbztVkvql7PQDL2mS9TTgkdbOuBXesV0VUppCiw6VJt9ZxtR5JyelDfBhxTvx71lk2edZqJU3k/57Lq8WHnZN930UgFAXC4S0VZYn2Hcm1cpvk4ot8cgFBeEDoLW7eDjmeJckq6yprtMkr4tejZrtbpgEW+6l8zXupcw5HwYHqoYLUEYJ+w+Wrsr1usi89Dp7+doLs5RG00AnG3p4xvM4wAXN2AiRYgThiOjMOAvLcIQ8Ff/1N+uz4Hbx4cnwRL4PswcWviF/BB4kPAO+9AQcOAUxGYbrTWa2kAvdGTMKUWBbucGYBgjQCvfRU2nPORqGaWoilWImU86LAKUAB6hyYTFCUcCBZFvnofaDhFw0DRCAOstVNKgZTUj86wW1KCcS4oWuxfyPNm1++ONsLUo275OHJdr4dsN1SIX7dcTxrrZEcLy8hxyVAUWQssdwJ7S94pXrT0B3NpZGLHd2UI0q3ljab3Xcv9L6aLcvfIViQQ41YFu9wliIE2qeLwIHDeBcjTx5t2n2dKCVYRrMsAGIimVX7CGbAVpNjD620rexhleJ/3ceZqDcS7Biyl0lk94a3qlpHFXcoVzSUDnHTTGM4CqtmUSls6gIGpEcrKKEpyXHzeyYQp5XnXyzpQLyYYJc/t1VlGATzXPOOU5VdquKelOawnSsSgv5iOmtY9x0r7aqpCbof2kfrkhI1sQpj2hyjaWT8bamGH3DYm/Eqt2ZFxcoznMxXq8qZr/KgHKPzP56ouqnDfK0w5xHyPOqSUqdRgl4BOKuSeDyDJHEkDLa+78iHi8L/8CV89ObDztaFdfLCr7C5LKxqC3mS4XfbbdiWaPvej+hwMUGQ9aJB+uhau44Qop6UCwFA9nWZBvQK2Y0HxwQDPEQ875pwHufgTX2p2U4LAkH54QI/5cqK7phSXBpoPIGDilUEEvUxBop0TbAyTMV8LLoEK2N5Ie2ZZB/3U5nI/yvJ8RMmkM/7WCzuuI/rqC1ot7Aa6/Vwv5HxWaXYDkPlgF0X89tGQ5YKTNeiur7BlRLnLiw3r6VUkxeK0pjYmcyzqGSq7ubx5uq1Zo/rnV02YXQQIpblUBkCLR5d2XJ8FRfOMsddmWTK9WAgBX5iFuTmdfWNqgoO0I4OXnvgjEOd4vesvZZQlB3otikJw2biRapqCCEpp3iE4pO24N2bJoEIczer8aYkR6fRjBV5z3iFmKpOm5dJDRymnTIQITzj36Y2zIml8L+ysJ39n9yWRGqCMSGP7vpwhtnFqAJwaiSX9R8hS8B/BdCqcmhgPR/KhxSEx5bZTRWlBdgqgBiZeLbLuWVhIFBfx2AVUD6IIcLotrUBGyFgBVyTRwLPwdGAif1XqYmGPpa8Ki6koSFRYtheMCht3Ni2Y0Bawj3QwTinzFGofO8sRlpL3OBmBMF3tyZprQtcJC9v8SM3RhYN6j5NJod3Fj27i9AKLsMVzyeBbcQBKQxkhdz4V8QcKc4V11tr0R644O8HcfQkfxsGxJ0iwTqPOUHQdYER6jwwDCcrHQCezc/WM7kYR+ix0OsrOp7zsZVh55cB3kuA98IBfvLOS4ZbC1jHy4V5xmwi5xTGCNy9NjK0YUIgXoISWGENmyfGPURB6M8cWBSQzP9Fv421QjGcZWb9unEc06Qx0kSCPGkvyYDAvAtgvmRJfZBNuYcyQOb/yToTggwbx5UZVa1IOQrQ4W1JwOBiiUCgf5zQQ49ZhDweLEiTmN3JGTIwowgAPf4KoCKf7wRGzm92+Vt163pY2Xp1hbXAbGxtrZlKrS3x47tKsyZcgrjVOqv0MbtjqfAsn7qabc/nYkylGgEpTg4lW3OlF1yvqmgYU7Qb2XO7Pc3KeiCfzQB/JD6Yw/t58dywCQ6ndUbwAxny/Q0nlqdJkp0RTdHbRgSiBAESShZ189CO4/3WDJLJVadNiGbaBR186siyq9Nw1hQ3p+OVRo8WMdWzMu9jbk4iRXH3Qm/yQuulQHU6O8twz3l1wcFvRaTXzImfEa+GzVpWPyottj5vmQcdUaP8AjzwnNT1VOSHHkRKlboCu1F0/yakEnLL3HeQ1nWUeniYb9VSnkr7SE5unzl9tYH0aHUyMD33XdKY+u1xt9d2+SHUQPHItFcNih8o1y29eDXqPA9xHN9O17siz09zCOuuFBHg6hIsJdj4tinT9f9XgIZnNmht2BKUhWHwO4pard7CQk9PKNxTAf/oypnIJJWYeoGSKNkB4pYpxcPSNyWFAxdbxAX8ZadGVClkA/GNw1MXIcRzMSSOMVKla0oa43gQux6BYPKFqxwuKJgn7gSA+xmNYRraGI8wdPfkY1OOP4sVlv2Wr5RrXTdfQea52pBkRE5yML+sk+IGsHZH03Ib5GtnMJSjCU/j3P+b1ieeFGbSVvVd1wow/NRjxAZ/QV7DVEEyZCzquTtsbrfxW8K9Kn+JLqmSpGuqBPfdyxlJ1XbuTCzTmZ154ARi54FF77ph4NHQNEJCrensYMcyEaij/IKk32jcQIGVH4e7UZoaFKJsGSfGC8wRI3oLJG+L73nXV05R3Fc39RuTrbY4iWnkSIO9ZJXsAagC/meW2yV+ohHR8idLG7Annoj7Rh3VVgsJB3lzjwP1uIlQlrUFPh9CyN7ans1U3JVlPFxC6EfRQUiCJEeDTwzPupJqFQwDVNZCbBmIPZGsTKK0zw5g8tIjBAQIJUlX1X1VxdgtZGsemiT0YE9xRghZszP1LI926hm8oqquYzEQfFuI7cWU7qQA1a1oodW+McWcqKW4QIwd70hTV0ZIiLaeSRzdbtBEw+m9j0/JVwkMuISmh4CV4H/ENSUxmghrX+pg/0i/PDPoayEzaltag9zxQ9+i5hYesoyt7zoevJhmXyWeYw8TBizbPnNvbm2KYUX1+8Sr30BcJfcS3EEahW9uA/+2A8+vVn+UiF+01qtG43ith91nxTLQPx1ey7MBZIMY0m5wgFaL+Oo1LNDqCSCFQXggwl5e7hN13LoSaYKYHj30zqAjd2hihl/KBAsxQPGzjvcwnXrC6GZRasPtaVO0WmBYVBrWyvKVNbwewUs8aiRKGlvKcXaqIQVrE+ZW6+MMdE0HCr+H+0Qm8nckdK6EOEDcjxRphGG0MnAuyeY0ljFUEGM8M59qAUNhZ+ORQWwmmL+V8rVlayb/gWvEnVHGWA+pdyYFC68Yaf1enInNrnZVD905kYfJXJnuPN08Lp24x9mIWFVnpBnac47bL4o43kTvrX6MrsYzhKGPonOIae0M4bFp5iRA6hkeR2g1CXPM0S5ZheQdJ0qPdrp17/MdUn4IJYcKqzZbFtGsYonpJ8zOT2D0CSvAYmYG4wgyY//s44RHXNz95/Etu6tn/32lywjs33X6Z50it4vOiN9Bn/zPBQ54P3uSpfFBDejlYNN3uNpeon5ZUeT/+aGLkIISYtyTlWWWy0v5yeIQPjymDGSfs0wjaut0mSkif2EGX3sp4m1WVqFubgy7ZIpUB7uY8l4GJLmKYigkkepp1+vtXF7KT/qUkecm9zEQMlyqxunh8YYXySWKlWWmmxuoymwbL74BECejeLGuho3rvxOaMeD9Q3Uqwn3xfjkF8Y7Kbp8gRRzr1Ef0wVMgtiYCewJI5LmhWOSVEff/bd6MmhcThTghpUnfHkxfl5II4zGKpO8Dj2EOkTuFr5UTFLUUQh5DqfsNW3eGGOwxOCffOZIJyGbJ2hnhgDQvIl3TPxuOns6+i4oD+m0CtS8CHkmRx1GI30phHbpzFicxdZrUq35aySdLjC8oar4PfAGiyJuomID/y3s0IFPD7AEavNUkmp+No/q+LmtV3pJez2nK4oy2U3fd5IWEt0S+Zbww0u7z96XGtRNiIzUWAPyodeCNt/fmJPJJ6TX8IKIJwsRQGjW2dEiHLQgHa9un6ae0rDPKFW8tiHnEUdDr2Q1+1T8K7F6CXxKvN7z0vrH5uapDwSrSRYWv+vTRGyFqWLbnusR6bXPSRBwVNKBeT08YWBmoLZjWx5BMF3XWGy2YY1kjuCtzeRNWMOJzXedZhmMhw/C/sCBMkrJlNW5ut6zpJ4Rhvg7/b4pHXxBYon16PPQq8qJMie/FDrk0jLc2hpJhXGfBNC7Bm//WUL4SxhWsxYM/a00Ypg7aW4kFPT+hKVYdtn1oyk9cJ2+az0//vVioiWPx0Y9ikTWLrlNTReJoZx8Kd1AfUr0SNYaCL3ObFwRGyHRXC0IUhysfir0ycPsq3V6XErJES6WkJhXyfcVYDweDsJ5V8u0iwH3GOlwNgoeOABVAoLq6j9lr0VTVWalEemAxGiWKIrqBi6HkEtLS4W8cLpeyKUk10uAwknxsjAIDKMwwhhlbvtZyZN9r1Ah81e496Vb52ECo2UyYdN8IVq7hRLTsrp7LWsGZFtZVXdRKc97rOZXRpNPkK4maPXH8Rup4/ly5fnMc3q2hVMK6/0sZQlFcrigQpXA0jhDIcg/kjPxHoMTy+AG8XBqGEJ8tiMVAzc9ZxPOlBSohh601pBFEl2JfgoPmxrM3Y+XJbbbSIKSfjs++o9bZUO9MyqViYmgLDLQnsuLY8vqo7zHdTfY1DehLft/Nyn90uvlYn6fEfyg8Uhi+z2HXD/ZapQRg1+JEEj1SXhKb6KlH/SIfEPdv9nftF9sedwlDeJcQl/Z93lPIO1BZJc8NVWJVwvVSgfrpJWtHuZrQrs+NpDAPKxcl4B/qH/vDkPT8icHAq5prRT2yET+6nJ+Za1QfDN9pkZrXLD8JwL7RhraZZ1tjCoX0YwFsq5gwPQphGc4Wmnmm2xB8TnZMyCMk/Ky7upTlUurZ0jit+SKuL8Hle73VBi9t6xXOf61ksVHu4DTL838uby3jZxubyXIdXAxwyySqBX6NWx2wYg0lqOpG7aGWhvju1+/4+X4b2OqZbdX9nuKVSnTsh3FiiYSvRybtZJMZ1Bu/MsGBwgj5nelkQuSH1jV666MuSZaPau3ZR1H0HpU9pb+58D89YI7oYJx0wZmYfGb8YHofyo9blgiuIOzaD7fZ7p7zWAgrlS84qiKbvKwlL2kpiG3Iaa2aVPnV6N7w9s5YC8lRp6r64iWeJNj4Ij9Z/SK70k6At0U5c1XXbkUCH8B8ha+/joUfxCgP4K0qTIchpk+P5SfdcC0K0bHEV4ARJWGXvdx9O0Fo4JmvWrFu4YqDDTBaP1sKknfSGAAR2p0gtqHTajjOvVOkV7I0dFQ+6Wc68AhKdPfee/D3xajcgXoKOJkRbx4Pm/XNZ0e0yn/MPvTPZBmeCX20T9H9w+GRTvFuhf8uPFbqm63jZK1gVJVkRcOVMoltPZMmo8ylxR6SPCretcNWT9AMbbhrEnayhvoJHmYvOAFarYbkHeXCpcCtVnVxTbCRYGl3OY29wbb9kKbQwyC7cCTM+exYuiN7oP6d9WUZOQG85b6B/d4jMd69/99jj+aI5ZCBnZOru+TFXknnuj5PKzFRn9w/47k9GnMpU7rFB35kS24HJkxC7MafZOZAitq6n/Oixx6AKZkRWFtu+x+pNFqOkRB3/jcLWMtByd4bnoW/Hps2iBy/LSXJ94CvX1y3A4DvJ7OTW0zPCSgYVcACARDwtZ2Ts0cbWIvvS9LF/FgU0LVZcJ35usivfdGqkRbPeJLDlhq+lLPF9E1cS17gvK6BjiT7a8vIFkMRRoG+6n011Y6pqdxVi7gfYpuBrkhkOlEFH2ntwZ3Z6OEQcpJz2li++uKkeJndtbJWaZFrfcWySl0ZJbOG3PVY/AzMvvFbnrJCLbkAYWdhL0ZGOiG7IUSXybLAlav63c5DWwwKMLaUBk6m4PWCsguw8GT5wg+T3kbPQmLA6HhS1O1Kmnr3z1ZbgFFuylRsL/YDpesHdibhTFCArlhMPu8upF17o0rDmiNJLBgYCqaySWDqj98xFZUYjKFYdgFltMAq3yt/mow0qxKwk0zNFUPkoAvioEU2ktAFbf54Rhb6Q7B3j/0SxPvCusEc6wtaJJh8oxdBlwDfSPRUWD6v6CO5XNfJpP8PjCFPr3s9tqvCjhGxu0wodJS/77WPpB3R5brytEHrFcoGjIiEHUN2/M1XAndMWsc52J44GhzBf5JCx7wF/Hmm9SR5QvLNlO6yiBbIrpP6Y0PQfoo+Jf2GcbhP0xTogZmIAY2IPCWnTlGe8lCBrWpMAvn+XbUTvp5Y2mQsMK2Hefj6j1i3Ck69dqB0cbDpRQH8oZslsi2EUh54145ZNkdUvQB8ln8Kjcy7qwnC1GqSfRVliq5Z1Juo2YzL1UIx042ToCPfAwHWhAtlmlTi8c1HvswYaQFYvNRC4LurRWB2WIuJbdYSAaZqKa6xWoaRo+WkkrVCEKVW4qO/jwoN3GlEQdYwQTF2zBvQjT8fOKGIM26Er+o1YYhehk3Mx2VR/X3yekqnxJfQTovFdXpbXjAACX46PMhGz12TCsWpsSLH5bpWXrboYp0byF3/5hx5Y7JXF42agAoTZlTKew3rk2xY0VCmFDHvZTCqv6CctONFuujajfc8IGLHOjahwsdy5GbyBO15+UROV1hRk4T1XHWL+jqm0fLNxkt5nQjhnkdi5BK9pyiEOz5hkLtpaYpJY/GIVpGcO8Bw6WAD610ndTHIc7pNRhny1uVeY27Sy7XZwBdi1Hi1BiGd5rRWhPQP8OupwOICjn5ZkGBWIUKFCWfTjqO+Fn8Qy87xi1ai9PPkLA5PIMamF//X4E/DIl9/P4iJc3IxZbsn1XC5/r+pG1QY4AsDPaFeg0ZXXHUtBAxy0g2DvWSxAw764rY7hnjVJ0MNyRs0rOAio3xptHETxrxmvCnTI2HCKGTBZJtttc0WF5vhZl/NMdMuhWb52umwkYNc9EIaechHAQpRhOJIIo0s8iiidMFF66wnI6egpOLNh5qGltsPP/2KKt7xQUYdTbQkRHzp7EHZwmizy2YTYJNqNd/oiB12RKoSfH1k4JI9wuOoY447YZfdzjmPhWbipVyZeeaar1hfnytxFid6pVaEIfRNk5MYBnpLeRSycBmQWA9LFQ3YiE3YjC2ogoNAwxy8Du/AG/AmvEvJPSPFZQOG/Eh3PhKSlkwOD0Cw2bYw3zNSfJWZIXt+tW3Zvz6s2vuX+Nq0LNs9WVzEZIHRCnJZceDjCsQ2JINtpYLMP/NrTtnSvm6KSiDergI/zSKfZtRdhHqkJ2xrSswgypEruM3cg4TMT9a8RkmH1v9SwtL90yg32+EFaDKy8a2m4JkL/3gusxwFwyZLFHOz409WT0+OLgPzEwjPLmsuD79fWrmOn+J1AvHWCt75LsV/R+rCOQ==) format("woff2");font-weight:300 800;font-display:swap}
+:root{
+  --ink:#192d29;--muted:#566863;--teal:#00685c;--dark:#004b43;
+  --cream:#faf9f5;--line:#d5dbd4;--white:#fff;--red:#a2301b;
+  --serif:Georgia,"Times New Roman",serif;--sans:"Host Grotesk",Arial,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--cream);font:16px/1.5 var(--sans)}
+[hidden]{display:none!important}
+.symbols,.skip:not(:focus){position:absolute;width:0;height:0;overflow:hidden}
+.wrap{width:min(1280px,90%);margin:auto}
+.row,.head,.actions,.brand,.btn,.link,.icon,small,.badgeRow label{display:flex;align-items:center;gap:8px}
+.row{justify-content:space-between}
+header{border-bottom:1px solid var(--line);background:#fffefb}
+.head{height:76px;gap:20px}
+.brand{font: bold 28px/1 var(--serif);letter-spacing:-1.5px;gap:10px}
+.brand svg{width:39px;height:39px}
+.subbrand{color:var(--muted);font-size:16px;border-left:1px solid var(--line);padding-left:20px}
+.actions{margin-left:auto;gap:12px}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer;border:0;background:none;padding:0;font-weight:550}
+button{transition:background .18s,color .18s,transform .18s}
+button:disabled{opacity:.5;cursor:default}
+svg:not(.brand svg,.seal){width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.btn,.icon{justify-content:center;flex-shrink:0}
+.btn{min-height:44px;padding:0 17px;border-radius:7px;font-size:15px}
+.primary{background:var(--teal);color:white}
+.quiet{background:#fffefb;box-shadow:inset 0 0 0 1px #bdc9c1}
+.plain{padding-inline:12px}
+.link,.switch{color:var(--teal);font-size:14px;min-height:32px;line-height:1.2;text-decoration:underline transparent;text-underline-offset:4px;transition:text-decoration-color .2s}
+.icon{width:36px;height:36px;border-radius:6px}
+@media (hover:hover){
+  button:hover:not(:disabled){transform:translateY(-1px)}
+  .quiet:hover,.plain:hover,.icon:hover,.switch:hover{background:#e5eeea}
+  .primary:hover{background:var(--dark)}
+  .link:hover{text-decoration-color:currentColor}
+}
+button:active:not(:disabled){transform:translateY(1px) scale(.985)}
+:focus-visible{outline:3px solid #018476;outline-offset:3px}
+main{display:grid;grid-template-columns:minmax(360px,5fr) minmax(0,7fr);gap:clamp(32px,5.1vw,80px);padding:38px 0}
+h1,h2,p,ol,ul,pre{margin:0}
+h1,h2{font:400 36px/1.15 var(--serif);letter-spacing:-1.2px}
+h2{font-size:28px;letter-spacing:-.85px}
+.settings{padding-top:4px;min-width:0}
+.intro{margin-bottom:21px}
+.fields{display:grid;grid-template-columns:1.95fr 1fr;gap:14px 16px}
+.fields label{display:block;min-width:0;font-size:14px;font-weight:550;line-height:1.35}
+.fields label:nth-child(n+3){grid-column:1/-1}
+input:not([type=checkbox]){
+  width:100%;min-width:0;border-radius:6px;border:1px solid #c7d0c9;
+  background:white;font:400 16px var(--sans);height:44px;padding:0 13px;
+}
+input:focus{outline:2px solid var(--teal);outline-offset:0}
+input::placeholder{color:#737f7b}
+.fields input{display:block;margin-top:6px}
+input[aria-invalid=true]{border-color:var(--red);outline-color:var(--red)}
+.error{display:block;color:var(--red);font-size:14px;font-weight:450;margin-top:4px}
+.schedule,.badgeRow{border-top:1px solid var(--line);padding-top:20px;margin-top:24px}
+.schedule h2{display:flex;gap:10px;align-items:center}
+#count{display:grid;place-items:center;min-width:24px;height:24px;padding:0 6px;color:var(--teal);background:#e0ede7;border-radius:6px;font:550 14px var(--sans);letter-spacing:0}
+.muted,small{font-size:14px;color:var(--muted)}
+.muted{margin:6px 0 12px}
+.entry{display:flex;gap:8px}
+#entities{list-style:none;padding:0}
+#entities li{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:5px 0;overflow-wrap:anywhere}
+#entities li button{color:#53635d}
+#entities li button:hover{color:var(--red);background:#f9e8e1}
+#anthropic{margin-top:6px;gap:3px}
+.badgeRow{margin-top:16px}
+.badgeRow label{font-size:15px;cursor:pointer}
+#badgeImg{width:178px;max-width:44%}
+input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:var(--teal)}
+.foot{margin-top:20px}
+small svg{width:16px;height:16px}
+.foot .link{color:var(--muted)}
+#baseline,#diff{font-size:14px;padding:12px 14px;background:#e7f0ea;border-radius:6px;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#baseline{margin-top:-5px}
+.preview{position:sticky;top:18px;align-self:start;display:flex;flex-direction:column;height:clamp(580px,calc(100svh - 152px),980px);overflow:hidden;background:#e3ebe5;border:1px solid #c8d4cb;border-radius:12px}
+.toolbar,.status{padding:0 20px;background:#f1f5f1}
+.toolbar{min-height:58px;border-bottom:1px solid #cbd7cd}
+.toolbar select{font-size:16px;max-width:170px;padding:5px 4px}
+.switch{padding:4px 10px;border-radius:5px;color:var(--muted);white-space:nowrap}
+.switch[aria-pressed=true]{background:#d6e6de;color:var(--dark)}
+.toolbar .row:last-child{gap:4px}
+#viewer{flex:1;overflow:auto;padding:clamp(18px,2.35vw,40px);scrollbar-width:thin;scrollbar-color:#abbfb4 transparent;background-image:radial-gradient(#cddbd1 .75px,transparent .85px);background-size:6px 6px}
+#viewer:focus-visible{outline-offset:-3px}
+#paper{max-width:830px;margin:0 auto;min-height:100%;padding:clamp(24px,3.15vw,58px);border-radius:3px;background:#fffef9;color:#232c29;
+ box-shadow:0 0 0 1px #232c2914,0 3px 3px #263e3210,0 8px 25px #1e3c3110;
+ font:16px/1.55 var(--serif);overflow-wrap:anywhere}
+.docHead{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:3px double #b6985e;margin-bottom:18px;padding-bottom:18px}
+.seal{width:72px;height:72px;flex-shrink:0}
+#paper h2{color:#1b3730;font-size:clamp(24px,2.15vw,35px)}
+#paper .licenseTitle{font-size:clamp(34px,3.1vw,52px);letter-spacing:-.05em;line-height:1.08}
+#paper .licenseTitle span{display:block;font:500 18px/1.4 var(--sans);letter-spacing:0;margin-top:4px}
+#paper h3{font-size:20px;line-height:1.25;margin:24px 0 12px;letter-spacing:-.4px}
+#paper p{margin:.85em 0}
+#paper strong{color:#005a52;font-weight:600}
+#paper .placeholder{color:#536560;background:#edf1ec;font-weight:400;font-style:italic;padding:1px 4px}
+#paper ul{padding-left:18px}
+#paper pre,dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 var(--mono)}
+#paper code{font:14px var(--mono)}
+#paper img{max-width:100%}
+.status{min-height:40px;gap:16px;font:13px var(--mono);color:#4b6056;border-top:1px solid #cbd7cd}
+#fileName{overflow-wrap:anywhere}
+#fileCount{white-space:nowrap}
+body.expanded{overflow:hidden}
+body.expanded .preview{position:fixed;inset:0;height:100%;z-index:2;border:0;border-radius:0}
+body.expanded .toolbar,body.expanded .status{padding-inline:max(18px,calc(50% - 415px))}
+dialog{padding:28px;border:1px solid #c8d3cb;max-width:min(540px,94%);color:var(--ink);background:var(--cream);border-radius:12px;box-shadow:0 16px 50px #192d2920}
+dialog::backdrop{background:#10251f66}
+dialog p,dialog ol{margin-block:18px}
+dialog ol{padding-left:22px}
+dialog li+li{margin-top:10px}
+summary{cursor:pointer;color:var(--teal)}
+dialog pre{margin-top:12px}
+#message{position:fixed;inset:auto 16px 20px;z-index:5;width:fit-content;max-width:min(540px,90%);margin:auto;padding:12px 18px;color:white;background:var(--ink);border-radius:8px;box-shadow:0 4px 16px #18362920;overflow-wrap:anywhere}
+#message.warn{background:#8c2f1e}
+@media(max-width:1090px){
+  .wrap{width:94%}main{gap:26px}.seal{width:50px;height:50px}
+  #paper{padding:26px}.toolbar,.status{padding:0 12px}
+}
+@media(max-width:900px){
+  .wrap{width:min(88%,680px)}main{display:block;padding:26px 0}
+  .preview{position:relative;top:0;margin-top:28px;height:min(80svh,800px)}
+  .subbrand,.plain span{display:none}.actions,.head{gap:8px}
+  .head{height:66px}.seal{width:66px;height:66px}
+  .plain{padding:0 8px}.brand{font-size:24px;gap:6px}.brand svg{width:32px;height:32px}
+  .fields{gap:14px}
+}
+@media(max-width:660px){
+  .wrap{width:calc(100% - 32px)}.actions .quiet span{display:none}
+  .head .btn{padding-inline:10px;min-height:40px;font-size:14px}
+  .head,.actions{gap:4px}.plain{padding-inline:6px!important}
+  h1{font-size:30px}.settings{padding:0}.intro{margin-bottom:18px}
+  h2{font-size:25px}.schedule{margin-top:18px;padding-top:16px}
+  #badgeImg{width:140px}.badgeRow label{font-size:14px}
+  .toolbar .row{gap:0}.toolbar .row:first-child svg{display:none}
+  .toolbar select{font-size:14px;width:130px}.toolbar,.status{padding:0 8px}
+  #viewer{padding:12px}#paper{padding:20px;font-size:16px}
+  .seal{width:45px;height:45px}#paper .licenseTitle{font-size:31px}
+  .status{font-size:12px}.toolbar .icon{width:32px}
+  dialog{padding:20px}dialog .btn{font-size:14px;padding:0 10px}
+}
+@media(max-width:380px){
+  .brand{font-size:21px}.brand svg,.primary svg{display:none}
+  .toolbar select{max-width:108px}.switch{padding:2px 4px}
+  .badgeRow{align-items:start;flex-direction:column}h1{font-size:27px}
+  .schedule h2{font-size:23px}.link{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<!-- Single offline software workspace. Rebuild with python3 tools/build_browser.py. -->
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 15v5h16v-5"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></symbol>
+  <symbol id="seal" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="49" fill="#f8dc94" stroke="#79571b" stroke-width="1.3"/>
+    <circle cx="50" cy="50" r="45" fill="none" stroke="#89611e" stroke-dasharray="1 2" stroke-width="5"/>
+    <circle cx="50" cy="50" r="41" fill="#f6d281" stroke="#785417" stroke-width="1.2"/>
+    <g id="engraving" stroke="#956c24" stroke-width=".65" fill="none"></g>
+    <circle cx="50" cy="50" r="29" fill="#ffe5a3" stroke="#956c24"/>
+    <circle cx="50" cy="50" r="25.5" fill="none" stroke="#b38d47" stroke-width=".7"/>
+    <path d="m40 43-8 7 8 7m20-14 8 7-8 7m-6-20-8 26" fill="none" stroke="#523d18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+<header><div class="wrap head">
+  <a class="skip" href="#project">Skip to release details</a>
+  <div class="brand"><svg aria-hidden="true"><use href="#seal"/></svg>FiddyCent</div>
+  <span class="subbrand">License builder</span>
+  <div class="actions">
+    <button id="guideBtn" class="btn plain" aria-label="Read guide"><svg><use href="#book"/></svg><span>Guide</span></button>
+    <button id="import" class="btn quiet" aria-label="Import release"><svg><use href="#upload"/></svg><span>Import release</span></button>
+    <button id="export" class="btn primary"><svg><use href="#download"/></svg>Download ZIP</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <section class="settings" aria-label="Configure the license">
+    <div class="row intro"><h1>Release details</h1><button id="example" class="link">Load example</button></div>
+    <div id="baseline" hidden></div>
+    <div class="fields">
+      <label>Project name<input id="project" placeholder="Project name" autocomplete="off" required></label>
+      <label>Version<input id="release" placeholder="1.0.0" autocomplete="off" required></label>
+      <label>Licensor<input id="licensor" placeholder="Individual or organization" autocomplete="off" required></label>
+      <label>Repository URL<input id="repository" type="url" placeholder="https://github.com/owner/project" spellcheck="false" autocomplete="off" required></label>
+      <label>Contact email<input id="contact" type="email" placeholder="licenses@example.org" autocomplete="off" required></label>
+    </div>
+    <div class="row schedule"><h2>Schedule A <span id="count">0</span></h2><button id="presets" class="link">Manage presets</button></div>
+    <p class="muted">Name the organizations excluded from this release.</p>
+    <div class="entry">
+      <input id="entity" placeholder="Legal name" aria-label="Organization’s legal name" autocomplete="off">
+      <button class="btn quiet" id="add"><svg><use href="#plus"/></svg>Add</button>
+    </div>
+    <ul id="entities" aria-label="Excluded organizations"></ul>
+    <button id="anthropic" class="link"><svg><use href="#plus"/></svg>Add Anthropic, PBC</button>
+    <div id="diff" hidden></div>
+    <div class="row badgeRow"><label><input type="checkbox" id="badge">Include README badge</label><img id="badgeImg" alt="FiddyCent · source-available"></div>
+    <div class="row foot"><small><svg><use href="#lock"/></svg>Runs locally in your browser</small><button id="reset" class="link">Reset</button></div>
+  </section>
+  <section class="preview" aria-label="Document preview">
+    <div class="row toolbar">
+      <div class="row"><svg><use href="#file"/></svg><select id="document" aria-label="Select document">
+        <option value="LICENSE">License</option>
+        <option value="SCHEDULE-A-FORBIDDEN-ENTITIES.md">Schedule A</option>
+        <option value="NOTICE.md">Notice</option>
+        <option value="README-license.md">README section</option>
+        <option value="release.json">Release JSON</option>
+      </select></div>
+      <div class="row">
+        <button id="raw" class="switch" aria-pressed="false">Raw text</button>
+        <button id="copyBtn" class="icon" title="Copy file text" aria-label="Copy file text"><svg><use href="#copy"/></svg></button>
+        <button id="expandBtn" class="icon" title="Expand preview" aria-label="Expand preview"><svg><use href="#expand"/></svg></button>
+      </div>
+    </div>
+    <div id="viewer" tabindex="0" aria-label="Scrollable file preview" role="region"><article id="paper"></article></div>
+    <div class="row status"><span id="fileName">LICENSE</span><span id="fileCount"></span></div>
+  </section>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="row"><h2 id="guideTitle">Release guide</h2><button class="icon dismiss" aria-label="Close guide"><svg><use href="#close"/></svg></button></div>
+  <ol>
+    <li><b>Identify the project.</b> Use public details for the software you have permission to license. The contact issues written exceptions under §9.</li>
+    <li><b>Choose exclusions.</b> Only enter approved names. An empty list still leaves restrictions on training, sale of copies and sublicensing. Check relationships and indirect benefits under §§3, 4 and 7.</li>
+    <li><b>Review the terms.</b> Select a document above the preview. This license is restricted-use source-available. Review third-party rights and hosting terms with counsel before publishing.</li>
+    <li><b>Download and ship.</b> Include LICENSE, the standalone Schedule A and NOTICE.md. Preserve existing notices. Paste README-license.md into your README and include the assets folder if you selected the badge.</li>
+    <li><b>Keep release.json.</b> Import it to start the next release. Use a new version for a changed schedule. Keep earlier releases intact. Nothing is uploaded or saved automatically.</li>
+  </ol>
+  <details><summary>Font license</summary><pre>Copyright 2023 The Host Grotesk Project Authors (https://github.com/Element-Type/HostGrotesk)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre></details>
+</dialog>
+<dialog id="presetDialog" aria-labelledby="presetTitle">
+  <div class="row"><h2 id="presetTitle">Schedule A presets</h2><button class="icon dismiss" aria-label="Close presets"><svg><use href="#close"/></svg></button></div>
+  <p>Reuse a list of public names across projects. Importing adds new entries and keeps the names already on your list.</p>
+  <div class="row"><button id="loadPreset" class="btn quiet">Import preset</button><button id="savePreset" class="btn primary">Save current list</button></div>
+  <p class="muted">Preset files contain only the entities array. Keep private notes and exception records separate.</p>
+</dialog>
+<dialog id="replaceDialog" aria-labelledby="replaceTitle">
+  <h2 id="replaceTitle">Replace this draft?</h2>
+  <p>Unsaved edits in this window will be lost. Files on disk stay unchanged.</p>
+  <div class="row"><button class="btn quiet dismiss">Cancel</button><button class="btn primary" id="confirmReplace">Replace draft</button></div>
+</dialog>
+<input id="picker" type="file" accept=".json,application/json" hidden>
+<div id="message" role="status" aria-live="polite" hidden></div>
+<noscript>Enable JavaScript to build a license offline.</noscript>
+<script id="source" type="application/json">{"templates": {"LICENSE": "# FiddyCent Software License\n\nThis Software is restricted-use source-available. Do not describe this package as open source.\n\n## 1. Licensor and Software\n\nThis license governs the software project identified as **{{project}}** (the \"Software\") and is offered by **{{licensor}}** (the \"Licensor\").\n\nSoftware release: **{{release}}**\n\nPrimary repository publication location: **{{repository}}**.\n\nLicensor notice contact for repository publication: **{{contact}}**.\n\n## 2. Grant of Rights\n\nAn eligible recipient is a person or entity that is not a forbidden party under Section 4. The Licensor grants each eligible recipient a non-exclusive, non-transferable license, revocable under Section 10, to review, download, reproduce, run, modify, and privately evaluate the Software and to provide hosted or network access to eligible recipients. These permissions cover the Licensor's rights in the Software released at the repository identified in Section 1, including copies received through redistribution.\n\nEligible recipients may prepare derivative works. Subject to Sections 6 and 7, they may redistribute the Software and protected derivative works to other eligible recipients without charging for the copies. These permissions include internal business use. This license grants no right to sell copies, assign the license or sublicense the Licensor's rights.\n\nEach eligible recipient receives permission directly from the Licensor, subject to Section 10. A downstream recipient may need separate permission for additions owned by others.\n\nSections 3, 4, 6 and 7 limit the scope of the grant as they apply to copying, adapting or distributing the Software. A forbidden party receives no permission under this license. Any purported transfer or sublicense to a forbidden party conveys no rights under this license. Only an express authorization under Section 9 can vary these limits.\n\nThird-party material remains subject to its own terms. The Licensor grants no implied patent license. Use of the Licensor's names and trademarks is permitted only to identify the origin of the Software.\n\n## 3. Scope and Core Restrictions\n\nThe grant excludes each of the following acts when performed for the benefit of, on behalf of, at the direction of, or as part of a service arrangement with a forbidden party.\n\n- Copy the Software.\n- Modify the Software.\n- Distribute the Software.\n- Prepare derivative works from the Software.\n- Provide hosted or network access to the Software.\n\nRecipients may access repository materials as reasonably necessary to exercise the rights granted above. This license does not treat mere public visibility of the repository as a standalone contractual prohibition on reading, observing or discussing the Software.\n\nNo recipient may use the Software, repository contents, or protected derivative works as training input to any machine learning model, heuristic system, or other automated analysis system, nor to derive embeddings, weights, patterns, or other machine-generated artifacts from the Software for model development, tuning, or operation, unless the Licensor expressly authorizes that use in writing under Section 9.\n\nFor those purposes only, the Licensor expressly reserves its rights in reproductions and extractions for text and data mining under Article 4(3) of Directive (EU) 2019/790 and its national implementations. This reservation leaves intact Article 3 scientific research where applicable and all other mandatory exceptions. The choice of a development tool alone does not violate this section or give its provider any rights to the material.\n\n## 4. Prohibited Parties and Defined Relationships\n\nEach entity named in Schedule A is a forbidden party. Its successors and assigns are also forbidden parties to the extent they take over the part of its business relevant to the act in question. A change of name or corporate form does not remove an entity from this definition.\n\nForbidden parties also include affiliates of those entities. An affiliate is an entity that directly or indirectly controls, is controlled by, or is under common control with one of them at the time of the act. Control means holding more than 50% of the voting power or having the legal power to direct management or policies.\n\nFor the organizations covered above, forbidden parties also include their employees acting within the scope of their duties, in each case only when acting for the relevant organization's benefit.\n\nPast employment or a business connection alone does not make someone a forbidden party. Sections 3 and 7 apply to conduct for a forbidden party even when the intermediary is independently eligible.\n\n## 5. Forbidden List Reference\n\nThe Schedule A embedded in Section 13 controls for this release. A standalone copy (`SCHEDULE-A-FORBIDDEN-ENTITIES.md`) must match it. The Licensor may add, remove or clarify entries for later releases. A later schedule does not change the terms for copies of an earlier release.\n\n## 6. Derivative Works\n\nDerivative works, modifications, wrappers, and redistributions remain subject to these restrictions only to the extent they incorporate protected expression from the Software or otherwise qualify as derivative works under applicable copyright law. For clarity, this section is directed to modified copies, integrated code, wrappers, ports, and other adaptations that include protected expression from the Software. It does not claim control over separate works that merely interoperate with the Software, describe similar functionality, or are independently created without copying protected expression.\n\n## 7. Downstream Obligations\n\nAs a condition of redistribution, each distributor must include this license in full with the copy, preserve the reference to Schedule A and its complete release-specific text, retain copyright notices and inform recipients that the Software is restricted-use source-available. Distributors may not give recipients broader rights in the Licensor's material than they received.\n\nNo recipient may directly or indirectly distribute, sublicense, host, embed, disclose, demonstrate, benchmark for, or otherwise provide the Software, a protected derivative work, hosted access, or any non-public benchmark, model-training artifact or analysis materially derived from the Software when doing so is intended or reasonably expected to help a forbidden party or someone acting on its behalf obtain the practical benefit of that material. Public visibility alone does not establish such assistance or grant a forbidden party any permission. No recipient may avoid these restrictions through an intermediary, former employee, current employee, contractor, consultant, educator, recruiter, agent or other third party.\n\nWhere a recipient has agreed to these terms, the restrictions on services and provision of information that go beyond copyright are contractual obligations. Recipients engaged in redistribution, hosted access or enterprise deployment should maintain reasonable records of how they prevent knowing provision of the Software, protected derivative works or materially derived non-public artifacts to forbidden parties. As a contractual obligation, those recipients must provide explanatory information on reasonable written request from the Licensor.\n\n## 8. Export Controls and Sanctions Compliance\n\nRecipients must comply with applicable export-control and economic-sanctions laws in connection with the Software, any protected derivative work, and any related transfer, access, hosting, download, re-export, or other provision. No recipient may export, re-export, transfer, make available, or use the Software in any manner that would violate applicable sanctions or export-control law.\n\nThis license does not reproduce or restate any OFAC-administered sanctions lists or country-program lists. For current official sanctions screening and program information, recipients should consult OFAC's maintained resources, including the Sanctions List Service at **https://ofac.treasury.gov/ofac-sanctions-lists** and the Sanctions Programs and Country Information page at **https://ofac.treasury.gov/sanctions-programs-and-country-information**. Recipients remain responsible for determining whether a person, entity, country, transaction, or end use is restricted under applicable law, including restrictions that may apply even where a name does not appear verbatim on a published list.\n\n## 9. Exceptions\n\nThe Licensor may approve a case-specific written exception. Any exception must be signed or otherwise issued in writing by {{contact}}, must identify the named recipient or class of recipients, and must state the covered acts, material, forbidden-party designation override if any, and the effective duration. Unless the exception says otherwise, it is revocable on written notice, does not waive future enforcement, and does not authorize conduct outside the expressly stated scope. A later written exception or reinstatement notice supersedes an earlier one only to the extent the later writing says so.\n\n## 10. Termination\n\nA violation of the grant, scope, prohibited-party, downstream-distribution or export-controls-and-sanctions restrictions automatically terminates the recipient's rights for the affected conduct. The recipient must stop that conduct immediately. Obtaining another copy of the same release does not reinstate terminated rights. Termination does not affect the independent rights of downstream recipients who comply with this license.\n\nFor an unintentional violation, an otherwise eligible recipient's affected rights are automatically reinstated upon full cure before notice or within 30 days after receipt of written notice from the Licensor identifying the violation. Cure requires stopping the violation, correcting its effects to the extent reasonably possible and restoring compliance. Automatic reinstatement is unavailable to forbidden parties or for intentional violations or violations of Section 8.\n\nSeparately, to the extent permitted by law, the Licensor may revoke permission prospectively by written notice to a recipient identifying the affected release and rights. Revocation takes effect upon receipt or on a later date stated in the notice. It does not affect other recipients' independent grants. A notice of violation alone is not a revocation.\n\nReinstatement after a separate revocation or a violation outside the automatic cure rule requires written confirmation from the Licensor. Reinstatement operates prospectively and does not waive claims for past conduct or extend permission to a forbidden party. No cure, reinstatement or exception authorizes conduct prohibited by law.\n\n## 11. Disclaimer\n\nTo the extent permitted by applicable law, the Licensor and contributors provide the Software \"as is\" and disclaim express and implied warranties, including merchantability, fitness for a particular purpose and noninfringement.\n\nTo the extent permitted by applicable law, the Licensor and contributors exclude liability for damages arising from the Software, its use or an inability to use it. This includes direct, indirect, incidental, special and consequential damages, including loss of data, profits or business, even if the possibility of loss was known. This limitation applies to claims in contract, tort or under any other legal theory.\n\nThese exclusions do not apply to fraud, death or personal injury caused by negligence, or any liability, warranty, consumer right or remedy that applicable law does not allow the parties to exclude.\n\n## 12. Interpretation and Publication Limits\n\nThis license protects the Licensor's expression. It does not purport to restrict ideas, principles, interfaces, generalized know-how, security research or independent implementations that do not copy protected expression.\n\nThis license governs only rights the Licensor can grant. It preserves applicable statutory exceptions and limitations, including fair use and mandatory rights of lawful users. A breach of a contractual obligation alone does not establish copyright infringement.\n\n**Severability.** If a provision is invalid or unenforceable, it is severed only to the extent necessary. The remaining provisions continue to apply to the extent they can operate independently under applicable law.\n\n## 13. Addendum: Integrated Schedule A\n\nThe following Schedule A is incorporated into this license for single-file distribution convenience.\n\n### Schedule A: Forbidden Entities\n\nProject: **{{project}}**\n\nSchedule version: **{{release}}**\n\nMaintained by: **{{licensor}}**\n\nStandalone publication location: **SCHEDULE-A-FORBIDDEN-ENTITIES.md**\n\nThis schedule identifies the entities named in Section 4. Keep it with the corresponding Software release or at a clearly versioned publication location. The copy embedded in the license for that release controls.\n\nEntries:\n\n{{entities}}\n", "NOTICE.md": "# {{project}} · {{release}}\n\n{{licensor}} publishes this release as **restricted-use source-available** software. Read the full `LICENSE` before using or sharing it. Section 13 contains the controlling Schedule A. A separate copy in `SCHEDULE-A-FORBIDDEN-ENTITIES.md` accompanies this release.\n\nCheck eligibility and intended beneficiaries under §§3–4 and 7. Eligible recipients may use the software internally and share copies free of charge under §§2, 6 and 7. The grant excludes sales of copies and sublicensing. Section 3 restricts model training and related uses even for eligible recipients. Section 10 covers termination, cure and revocation.\n\nFor written exceptions under §9, contact {{contact}} and identify the release, recipient, materials and proposed use.\n", "README-license.md": "## License\n\nThis release is **restricted-use source-available** under the\n[FiddyCent Software License](LICENSE). Section 13 contains the controlling\nlist of excluded entities. A [standalone Schedule A](SCHEDULE-A-FORBIDDEN-ENTITIES.md)\naccompanies the release.\n\n**Excluded by name**\n\n{{entities}}\n\nSee §4 for covered relationships, §§3 and 7 for restrictions on use and\nassistance, and §9 for written exceptions.\n"}, "badge": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 224 28\" width=\"224\" height=\"28\" role=\"img\" aria-labelledby=\"title\">\n  \u003ctitle id=\"title\">FiddyCent · source-available\u003c/title>\n  \u003crect width=\"224\" height=\"28\" rx=\"4\" fill=\"#192328\"/>\n  \u003cpath d=\"M102 0h118q4 0 4 4v20q0 4-4 4H102z\" fill=\"#006c64\"/>\n  \u003ccircle cx=\"15\" cy=\"14\" r=\"9\" fill=\"#e9b757\"/>\n  \u003cpath d=\"M12 12l-2 2 2 2m6-4 2 2-2 2m-2-6-2 8\" fill=\"none\" stroke=\"#192328\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  \u003cg fill=\"#fff6e3\" text-anchor=\"middle\" font-family=\"Verdana, sans-serif\" font-size=\"12\">\n    \u003ctext x=\"62\" y=\"18\" font-weight=\"bold\">FiddyCent\u003c/text>\n    \u003ctext x=\"163\" y=\"18\">source-available\u003c/text>\n  \u003c/g>\n\u003c/svg>\n", "badgePath": "assets/fiddycent-badge.svg", "badgeLink": "[![FiddyCent · source-available](assets/fiddycent-badge.svg)](LICENSE)", "example": {"project": "Rill", "release": "1.5", "licensor": "Rill Workshop", "repository": "https://example.org/rill", "contact": "licenses@example.org", "entities": ["Eastmere Works", "Juniper Ferry"]}, "preset": {"entities": ["Anthropic, PBC"]}}</script>
+<script>
+"use strict";
+/* The CLI and browser fill the same Markdown files. Keep the renderer text-only. */
+const FiddyCent = (() => {
+  const fields = ["project", "release", "licensor", "repository", "contact"];
+  const schedule = "SCHEDULE-A-FORBIDDEN-ENTITIES.md";
+
+  function validate(key, value) {
+    if (typeof value !== "string" || !value || value.trim() !== value)
+      return "Enter a value without leading or trailing spaces.";
+    if (/[<>{}\[\]*`\\~]|[\p{C}\p{Z}]/u.test(value.replaceAll(" ", "")))
+      return "Use plain text on a single line, without markup.";
+    if (key === "repository") {
+      const message = "Use a public HTTPS link without credentials, query or fragment.";
+      if (!/^https:\/\/[^/]/i.test(value) || /[\s?#]/.test(value)) return message;
+      try {
+        const url = new URL(value);
+        if (!url.hostname || url.username || url.password || value.split("/")[2].includes("@")) return message;
+      } catch { return message; }
+    }
+    if (key === "contact" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))
+      return "Enter a public email address.";
+    return "";
+  }
+
+  // Compare one code point at a time to avoid context-sensitive final sigma.
+  // Expand ligatures and both sharp S forms, while keeping dotless i distinct.
+  const fold = name => Array.from(name, c => c === "ı" ? c : c.toUpperCase().toLowerCase())
+    .join("").replaceAll("ß", "ss");
+  function parse(text, preset = false) {
+    const allowed = preset ? ["entities"] : [...fields, "entities"];
+    let data;
+    try { data = JSON.parse(text); }
+    catch { throw Error("Choose a valid JSON file."); }
+    // A release or preset is flat. Count keys in the source as well so a second
+    // entities field cannot silently discard names during JSON.parse.
+    const keys = text.match(/"(?:[^"\\]|\\.)*"\s*:/g) || [];
+    if (!data || typeof data !== "object" || keys.length !== allowed.length ||
+        Object.keys(data).length !== allowed.length || !allowed.every(k => Object.hasOwn(data, k)))
+      throw Error(preset ? "A preset must contain only an entities list." :
+        "Choose a release.json with exactly the six public fields.");
+    if (!preset) for (const key of fields) {
+      const message = validate(key, data[key]);
+      if (message) throw Error("Invalid " + key + ". " + message);
+    }
+    if (!Array.isArray(data.entities) || data.entities.some(name => validate("entity", name)))
+      throw Error("Use a list of public names, one plain string per entity.");
+    if (new Set(data.entities.map(fold)).size !== data.entities.length)
+      throw Error("Duplicate entity name. Check the list and try again.");
+    return data;
+  }
+
+  function render(data, source, includeBadge) {
+    const entries = data.entities.map(name => "- " + name).join("\n");
+    const values = {...data, entities: entries || "No entities are named for this release."};
+    const files = {};
+    for (const [name, template] of Object.entries(source.templates))
+      files[name] = template.replace(/{{([a-z_]+)}}/g, (_, field) => values[field]);
+    const heading = "### Schedule A: Forbidden Entities\n";
+    const position = files.LICENSE.indexOf(heading);
+    if (position < 0) throw Error("The license template is missing Schedule A.");
+    files[schedule] = files.LICENSE.slice(position + 2);
+    files["release.json"] = JSON.stringify(data, null, 2) + "\n";
+    if (includeBadge) {
+      files[source.badgePath] = source.badge;
+      files["README-license.md"] = files["README-license.md"].trimEnd() + "\n\n" + source.badgeLink + "\n";
+    }
+    return files;
+  }
+
+  // Uncompressed ZIP with UTF-8 filenames. Each file has a local header and
+  // central directory record. Fixed timestamps make repeated exports identical.
+  function zip(files) {
+    const encoder = new TextEncoder();
+    const chunks = [], index = [];
+    let offset = 0, size = 0;
+    for (const [name, value] of Object.entries(files)) {
+      const path = encoder.encode(name), body = encoder.encode(value);
+      let crc = -1;
+      for (const byte of body) {
+        crc ^= byte;
+        for (let i = 0; i < 8; i++) crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
+      }
+      const local = new DataView(new ArrayBuffer(30));
+      local.setUint32(0, 0x04034b50, true);
+      local.setUint16(4, 20, true);
+      local.setUint16(6, 0x800, true);
+      local.setUint16(12, 33, true); // January 1, 1980
+      local.setUint32(14, ~crc, true);
+      local.setUint32(18, body.length, true);
+      local.setUint32(22, body.length, true);
+      local.setUint16(26, path.length, true);
+      const central = new DataView(new ArrayBuffer(46));
+      central.setUint32(0, 0x02014b50, true);
+      central.setUint16(4, 20, true);
+      new Uint8Array(central.buffer, 6, 26).set(new Uint8Array(local.buffer, 4, 26));
+      central.setUint32(42, offset, true);
+      chunks.push(local, path, body);
+      index.push(central, path);
+      offset += 30 + path.length + body.length;
+      size += 46 + path.length;
+    }
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true);
+    end.setUint16(8, index.length / 2, true);
+    end.setUint16(10, index.length / 2, true);
+    end.setUint32(12, size, true);
+    end.setUint32(16, offset, true);
+    return new Blob([...chunks, ...index, end], {type: "application/zip"});
+  }
+  return {fields, schedule, validate, fold, parse, render, zip};
+})();
+
+(() => {
+  const $ = id => document.getElementById(id);
+  const source = JSON.parse($("source").textContent);
+  const {fields, validate, render, fold, parse, zip} = FiddyCent;
+  const names = {project: "Project name", release: "Version", licensor: "Licensor",
+    repository: "Repository URL", contact: "Contact email"};
+  const papers = $("document");
+  let entities = [], previous = null, files = {}, replaceDraft, timer;
+  const data = () => ({...Object.fromEntries(fields.map(key => [key, $(key).value])), entities});
+  const empty = () => !fields.some(key => $(key).value) && !entities.length && !$("entity").value && !$("badge").checked;
+  const svg = (id, cls) => {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    el.setAttribute("aria-hidden", "true");
+    if (cls) el.setAttribute("class", cls);
+    const use = document.createElementNS(el.namespaceURI, "use");
+    use.setAttribute("href", "#" + id);
+    el.append(use);
+    return el;
+  };
+  for (let i = 0; i < 36; i++) {
+    const ellipse = document.createElementNS($("engraving").namespaceURI, "ellipse");
+    for (const [key, value] of Object.entries({cx: 50, cy: 50, rx: 40, ry: 21, transform: "rotate(" + i * 5 + " 50 50)"}))
+      ellipse.setAttribute(key, value);
+    $("engraving").append(ellipse);
+  }
+  $("badgeImg").src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(source.badge);
+
+  function notify(text, warn = false) {
+    const box = $("message");
+    clearTimeout(timer);
+    box.hidden = false;
+    box.classList.toggle("warn", warn);
+    box.textContent = text;
+    timer = setTimeout(() => { box.hidden = true; }, warn ? 6500 : 3800);
+  }
+  function invalid(key, message) {
+    const field = $(key);
+    const error = $(key + "-error") || document.createElement("span");
+    error.id = key + "-error";
+    error.className = "error";
+    error.hidden = !message;
+    error.textContent = message;
+    field.setAttribute("aria-invalid", String(!!message));
+    field.setAttribute("aria-describedby", error.id);
+    (key === "entity" ? field.parentElement : field).after(error);
+  }
+  function check() {
+    let focus;
+    for (const key of fields) {
+      const message = validate(key, $(key).value);
+      invalid(key, message);
+      if (message) focus ||= $(key);
+    }
+    if ($("entity").value.trim()) {
+      invalid("entity", "Add this name or clear it before exporting.");
+      focus ||= $("entity");
+    }
+    if (scheduleConflict()) {
+      invalid("release", "Use a new version for a changed Schedule A.");
+      focus ||= $("release");
+    }
+    if (focus) {
+      if (document.body.classList.contains("expanded")) expand();
+      focus.focus();
+      notify("Check the highlighted release details.", true);
+    }
+    return !focus;
+  }
+
+  function inline(el, text) {
+    // Build a small Markdown subset with text nodes. Never interpret input as HTML.
+    for (const part of text.split(/(\*\*[^*]+\*\*|`[^`]+`)/)) {
+      if (part.startsWith("**") && part.endsWith("**")) {
+        const b = document.createElement("strong");
+        b.textContent = part.slice(2, -2);
+        if (b.textContent.startsWith("⟨")) b.className = "placeholder";
+        el.append(b);
+      } else if (part.startsWith("`") && part.endsWith("`")) {
+        const code = document.createElement("code");
+        code.textContent = part.slice(1, -1);
+        el.append(code);
+      } else el.append(part);
+    }
+  }
+  function preview(reset = false) {
+    const current = data();
+    for (const key of fields) if (!current[key]) current[key] = "⟨" + names[key] + "⟩";
+    files = render(current, source, $("badge").checked);
+    const key = papers.value;
+    const paper = $("paper"), position = $("viewer").scrollTop;
+    const raw = $("raw").getAttribute("aria-pressed") === "true";
+    $("fileName").textContent = key;
+    $("fileCount").textContent = Object.keys(files).length + " files in ZIP";
+    $("raw").hidden = key === "release.json";
+    paper.replaceChildren();
+    if (key === "release.json" || raw) {
+      const pre = document.createElement("pre");
+      pre.textContent = key === "release.json" ? JSON.stringify(data(), null, 2) : files[key];
+      paper.append(pre);
+    } else {
+      for (const section of files[key].trim().split("\n\n")) {
+        if (section.startsWith("# ")) {
+          const row = document.createElement("div"), title = document.createElement("h2");
+          row.className = "docHead";
+          if (key === "LICENSE") {
+            title.className = "licenseTitle";
+            const subtitle = document.createElement("span");
+            subtitle.textContent = "Software License";
+            title.append("FiddyCent", subtitle);
+          } else title.textContent = section.slice(2);
+          row.append(title, svg("seal", "seal"));
+          paper.append(row);
+        } else if (/^##+#? /.test(section)) {
+          const heading = document.createElement("h3");
+          heading.textContent = section.replace(/^#+ /, "");
+          paper.append(heading);
+        } else if (section.startsWith("- ")) {
+          const list = document.createElement("ul");
+          for (const item of section.split("\n")) {
+            const li = document.createElement("li");
+            li.textContent = item.slice(2);
+            list.append(li);
+          }
+          paper.append(list);
+        } else if (section.startsWith("[![")) {
+          const image = $("badgeImg").cloneNode();
+          image.removeAttribute("id");
+          paper.append(image);
+        } else {
+          const p = document.createElement("p");
+          inline(p, key === "README-license.md" ? section.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") : section);
+          paper.append(p);
+        }
+      }
+    }
+    $("viewer").scrollTop = reset ? 0 : position;
+  }
+
+  function scheduleConflict() {
+    return previous && previous.release === $("release").value &&
+      JSON.stringify(previous.entities) !== JSON.stringify(entities);
+  }
+  function compare() {
+    const diff = $("diff");
+    diff.hidden = !previous;
+    $("baseline").hidden = !previous;
+    if (!previous) return;
+    $("baseline").textContent = "Imported " + previous.project + " · " + previous.release;
+    const added = entities.filter(name => !previous.entities.includes(name));
+    const removed = previous.entities.filter(name => !entities.includes(name));
+    diff.textContent = ["Changes from " + previous.release + " · " + added.length + " added · " + removed.length + " removed",
+      ...added.map(name => "+ " + name), ...removed.map(name => "− " + name)].join("\n");
+    if (scheduleConflict()) diff.textContent += "\nChoose a new version before exporting.";
+  }
+  function updateList() {
+    $("count").textContent = entities.length;
+    $("entities").replaceChildren();
+    entities.forEach((name, idx) => {
+      const li = document.createElement("li"), remove = document.createElement("button");
+      remove.className = "icon";
+      remove.setAttribute("aria-label", "Remove " + name);
+      remove.append(svg("close"));
+      remove.onclick = () => {
+        entities.splice(idx, 1);
+        updateList();
+        $("entity").focus();
+      };
+      li.append(name, remove);
+      $("entities").append(li);
+    });
+    $("anthropic").hidden = entities.some(name => fold(name) === fold(source.preset.entities[0]));
+    if (!scheduleConflict()) invalid("release", "");
+    compare();
+    preview();
+  }
+  function merge(additions) {
+    const before = entities.length;
+    const known = new Set(entities.map(fold));
+    for (const name of additions) {
+      if (!known.has(fold(name))) entities.push(name);
+      known.add(fold(name));
+    }
+    updateList();
+    return entities.length - before;
+  }
+  function add() {
+    const name = $("entity").value.trim();
+    const message = validate("entity", name);
+    if (message || !merge([name])) {
+      invalid("entity", message || "That name is already on Schedule A.");
+    } else {
+      $("entity").value = "";
+      invalid("entity", "");
+    }
+    $("entity").focus();
+  }
+  for (const key of [...fields, "entity"]) {
+    $(key).oninput = () => {
+      invalid(key, "");
+      if (key === "release") compare();
+      if (key !== "entity") preview();
+    };
+  }
+  $("entity").onkeydown = e => { if (e.key === "Enter" && !e.isComposing) add(); };
+  $("add").onclick = add;
+  $("anthropic").onclick = () => { merge(source.preset.entities); notify("Added Anthropic, PBC to Schedule A."); };
+  $("badge").onchange = () => preview();
+  papers.onchange = () => preview(true);
+  $("raw").onclick = () => {
+    $("raw").setAttribute("aria-pressed", String($("raw").getAttribute("aria-pressed") !== "true"));
+    preview(true);
+  };
+
+  function save(blob, filename) {
+    const url = URL.createObjectURL(blob), anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = filename;
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+  $("export").onclick = () => {
+    if (!check()) return;
+    const values = data();
+    const filename = ["FiddyCent", values.project, values.release].join("-")
+      .replace(/[^\p{L}\p{N}._-]+/gu, "-").slice(0, 110);
+    save(zip(render(values, source, $("badge").checked)), filename + ".zip");
+    notify("ZIP prepared. Review the terms before publishing.");
+  };
+  $("copyBtn").onclick = async () => {
+    if (!check()) return;
+    const text = render(data(), source, $("badge").checked)[papers.value];
+    try {
+      await navigator.clipboard.writeText(text);
+      notify("File text copied.");
+    } catch {
+      $("raw").setAttribute("aria-pressed", "true");
+      preview(true);
+      const range = document.createRange();
+      range.selectNodeContents($("paper"));
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      notify("Text selected. Use your browser’s Copy command.");
+    }
+  };
+  function expand() {
+    const on = document.body.classList.toggle("expanded");
+    document.querySelector("header").inert = on;
+    document.querySelector(".settings").inert = on;
+    $("expandBtn").replaceChildren(svg(on ? "close" : "expand"));
+    $("expandBtn").title = on ? "Close preview" : "Expand preview";
+    $("expandBtn").setAttribute("aria-label", $("expandBtn").title);
+    $("expandBtn").focus();
+  }
+  $("expandBtn").onclick = expand;
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && document.body.classList.contains("expanded")) expand();
+  });
+
+  function replace(values, baseline) {
+    replaceDraft = () => {
+      for (const key of fields) {
+        $(key).value = values?.[key] || "";
+        invalid(key, "");
+      }
+      $("entity").value = "";
+      invalid("entity", "");
+      entities = values ? [...values.entities] : [];
+      previous = baseline ? values : null;
+      $("badge").checked = false;
+      papers.value = "LICENSE";
+      $("raw").setAttribute("aria-pressed", "false");
+      updateList();
+      $("viewer").scrollTop = 0;
+      $("project").focus();
+    };
+    if (empty()) replaceDraft();
+    else $("replaceDialog").showModal();
+  }
+  $("confirmReplace").onclick = () => { $("replaceDialog").close(); replaceDraft(); };
+  $("example").onclick = () => replace(source.example, false);
+  $("reset").onclick = () => replace(null, false);
+  $("guideBtn").onclick = () => $("guide").showModal();
+  $("presets").onclick = () => $("presetDialog").showModal();
+  document.querySelectorAll(".dismiss").forEach(el => el.onclick = () => el.closest("dialog").close());
+  $("savePreset").onclick = () => {
+    $("presetDialog").close();
+    if ($("entity").value.trim()) {
+      invalid("entity", "Add this name or clear it before saving.");
+      $("entity").focus();
+      return;
+    }
+    save(new Blob([JSON.stringify({entities}, null, 2) + "\n"], {type: "application/json"}), "fiddycent-preset.json");
+  };
+  function choose(kind) {
+    $("picker").value = "";
+    $("picker").onchange = async () => {
+      const file = $("picker").files[0];
+      if (!file) return;
+      try {
+        const isPreset = kind === "preset";
+        const values = parse(await file.text(), isPreset);
+        if (isPreset) notify("New names added to Schedule A · " + merge(values.entities));
+        else replace(values, true);
+      } catch (error) { notify(error.message, true); }
+    };
+    $("picker").click();
+  }
+  $("loadPreset").onclick = () => { $("presetDialog").close(); choose("preset"); };
+  $("import").onclick = () => choose("release");
+  updateList();
+})();
+
+</script>
+</body></html>

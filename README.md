@@ -4,7 +4,7 @@
 
 FiddyCent is a restricted-use source-available software license. The license sets what eligible recipients can do, and its Schedule A names the organizations excluded for that release.
 
-[License template](templates/LICENSE.md) · [Worked example](examples/rill/1.5/LICENSE) · [Adoption guide](docs/adopt.md) · [Illustrated clause map](docs/guide.md)
+**[Build a license offline](docs/builder.md)** · [License template](templates/LICENSE.md) · [Worked example](examples/rill/1.5/LICENSE) · [Adoption guide](docs/adopt.md) · [Illustrated clause map](docs/guide.md)
 
 ## Why FiddyCent?
 
@@ -53,18 +53,35 @@ Skip it if your project needs an open-source license or depends on broader downs
 
 ## Adopt it
 
-Run the offline setup tool from this checkout with Python 3.9 or later. It asks for five public project details and writes a new review folder. This command starts with an empty Schedule A. Append `--deny "Legal Name"` for each organization you want to exclude.
+**In a browser**, download [builder/index.html](builder/index.html) and open the saved file. Choose **Load example** to explore Rill, or enter your own details and download a ZIP. The [builder](docs/builder.md) works offline and starts with an empty Schedule A.
+
+[![The FiddyCent builder previews Rill 1.5 while the maintainer edits its release details and Schedule A.](assets/builder.png)](docs/builder.md)
+
+**In a terminal**, run these commands from the framework checkout. The first asks for five public details. The second previews changes to an existing project without writing to it.
 
 ```sh
 python3 tools/prepare.py build/first
+python3 tools/install.py build/first/release.json ../my-project --badge
 ```
 
-**Want to exclude Anthropic, PBC?** Use the [Anthropic README and example release](examples/anthropic/README.md). It shows how to start with that one name or add it to an existing list for a new release.
+Replace `../my-project` with your project directory. Review the planned changes, then repeat the second command with `--apply`. The CLI uses Python 3.9 or later. The installer and private register run on macOS and Linux.
+
+**Want to exclude Anthropic, PBC?** Select **Add Anthropic, PBC** in the builder or add `--preset anthropic` to the first command. The [Anthropic README](examples/anthropic/README.md) shows the exact notice and how to add that name to an existing list.
+
+### Keep a release up to date
+
+| Task | Tool |
+| --- | --- |
+| Reuse a list or see which names were added or removed | [Schedule A presets and history](docs/releases.md) |
+| Update the terms and README while preserving surrounding text | [Installer and local badge](docs/install.md) |
+| Add license fields to npm, Python or Rust packages | [Manifest updates](docs/metadata.md) |
+| Catch a missing license or stale schedule on a pull request | [Local checker and GitHub Action](docs/action.md) |
+| Track a written approval, its expiry or a revocation | [Private exception register](docs/exceptions.md) |
 
 ### What to ship
 
 1. Review the project details in §1 and names in §13 of the generated `LICENSE`. You can also [fill in the template by hand](docs/adopt.md#by-hand).
-2. Ship the complete `LICENSE`, matching `SCHEDULE-A-FORBIDDEN-ENTITIES.md` and `NOTICE.md`. Preserve existing notices and add the text from `README-license.md` to your project README.
+2. Ship the complete `LICENSE`, matching `SCHEDULE-A-FORBIDDEN-ENTITIES.md` and `NOTICE.md`. Preserve existing notices. When installing by hand, paste `README-license.md` into your project README and copy the badge asset if selected.
 3. Save `release.json` with your release records. Use the [adoption guide](docs/adopt.md) to verify the files and prepare later releases. Use the [written exception template](templates/EXCEPTION.md) for case-specific approvals.
 
 Before uploading, review the hosting agreement for separate permissions around AI training and forking. See [public hosting and agreement](docs/adopt.md#public-hosting-and-agreement).
