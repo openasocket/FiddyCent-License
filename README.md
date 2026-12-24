@@ -12,7 +12,7 @@ We named FiddyCent in honor of **50 Cent** and the way he moves when it comes to
 
 Our version of petty fits in one sentence.
 
-> You, specifically, don’t get to use our code.
+> You don’t get to use our code, and nobody else gets to use it for your benefit.
 
 We spent **two years** working out who counts as *you* and what counts as *use*.
 
