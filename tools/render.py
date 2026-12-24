@@ -29,13 +29,13 @@ def plain(value, label):
     return value
 
 
-def read_release(path):
-    data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
+def validate_release(data):
     if not isinstance(data, dict) or set(data) != FIELDS:
         raise ValueError("Provide exactly these fields: " + ", ".join(sorted(FIELDS)))
-    entities = data.pop("entities")
+    entities = data["entities"]
     for key, value in data.items():
-        plain(value, key)
+        if key != "entities":
+            plain(value, key)
     url = urlsplit(data["repository"])
     if (url.scheme != "https" or not url.hostname or url.username is not None
             or url.query or url.fragment or re.search(r"\s", data["repository"])):
@@ -47,13 +47,25 @@ def read_release(path):
     names = [plain(name, "each entity") for name in entities]
     if len({name.casefold() for name in names}) != len(names):
         raise ValueError("Duplicate entity name")
-    data["entities"] = "\n".join("- " + name for name in names) or "No entities are named for this release."
+
+
+def load_release(path):
+    data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
+    validate_release(data)
     return data
 
 
-def render(path):
-    values = read_release(path)
+def template_values(data):
+    entries = "\n".join("- " + name for name in data["entities"])
+    return {**data, "entities": entries or "No entities are named for this release."}
 
+
+def read_release(path):
+    """Return the validated release with its entity list formatted for Markdown."""
+    return template_values(load_release(path))
+
+
+def documents(values, *, readme=False):
     def fill(filename):
         template = (TEMPLATES / filename).read_text(encoding="utf-8")
         return TOKEN.sub(lambda match: values[match[1]], template)
@@ -63,17 +75,33 @@ def render(path):
     if license_text.count(marker) != 1:
         raise ValueError("Expected one embedded Schedule A")
     schedule = license_text[license_text.index(marker) + 2:]
-    return {"LICENSE": license_text, SCHEDULE: schedule, "NOTICE.md": fill("NOTICE.md")}
+    files = {"LICENSE": license_text, SCHEDULE: schedule, "NOTICE.md": fill("NOTICE.md")}
+    if readme:
+        files["README-license.md"] = fill("README-license.md.tmpl")
+    return files
+
+
+def render(path, *, readme=False):
+    return documents(read_release(path), readme=readme)
+
+
+def write_new(directory, files):
+    directory.mkdir(parents=True, exist_ok=False)
+    for name, text in files.items():
+        with (directory / name).open("xb") as output:
+            output.write(text.encode("utf-8"))
+    print(f"Created {', '.join(files)} in {directory}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("release", type=Path, help="release.json with public fields only")
     parser.add_argument("directory", type=Path, help="new output directory, or existing one with --check")
-    parser.add_argument("--check", action="store_true", help="compare all three files without writing")
+    parser.add_argument("--readme", action="store_true", help="also render or check README-license.md")
+    parser.add_argument("--check", action="store_true", help="compare the requested files without writing")
     args = parser.parse_args()
     try:
-        files = render(args.release)
+        files = render(args.release, readme=args.readme)
         if args.check:
             different = []
             for name, text in files.items():
@@ -82,13 +110,9 @@ def main():
                     different.append(name)
             if different:
                 raise ValueError("Missing or changed: " + ", ".join(different))
-            print("All three documents match the release input and templates.")
+            print(f"All {len(files)} documents match the release input and templates.")
         else:
-            args.directory.mkdir(parents=True, exist_ok=False)
-            for name, text in files.items():
-                with (args.directory / name).open("xb") as output:
-                    output.write(text.encode("utf-8"))
-            print(f"Created {', '.join(files)} in {args.directory}")
+            write_new(args.directory, files)
     except (ValueError, OSError) as error:
         print(f"render: {error}", file=sys.stderr)
         return 1

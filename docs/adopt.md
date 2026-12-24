@@ -21,6 +21,29 @@ Verify names and scope before publishing. Keep evidence, private reasons, corres
 
 ## 2. Prepare the documents
 
+### Start with the setup tool
+
+Run these commands from the FiddyCent checkout with Python 3.9 or later. The tools use the standard library and work offline.
+
+```sh
+python3 tools/prepare.py build/first --deny "Example Company"
+python3 tools/render.py build/first/release.json build/first --readme --check
+```
+
+Replace the sample name before running. Repeat `--deny` for additional names. Omit it for an empty list. The setup tool asks for the other five fields, prints the resulting list and creates a new directory containing the three release documents, an editable `release.json` and a `README-license.md` section you can paste into your README.
+
+### Carry a list forward
+
+To keep your previous configuration and add a name, supply the earlier JSON file and a different release identifier. Use a fresh output path. The following example assumes the first step produced a release other than 2.0.
+
+```sh
+python3 tools/prepare.py build/next --from build/first/release.json \
+  --release 2.0 --deny "Another Company"
+python3 tools/render.py build/next/release.json build/next --readme --check
+```
+
+The previous files stay intact. To remove or correct names, edit a **copy** of the configuration for the new release and render it separately. See the [Anthropic example](../examples/anthropic/README.md) for a complete project notice and an example of adding a name to an existing list.
+
 ### By hand
 
 1. Save [templates/LICENSE.md](../templates/LICENSE.md) as `LICENSE` in a fresh staging directory. Make a copy of [templates/NOTICE.md](../templates/NOTICE.md) there as well.
@@ -28,7 +51,7 @@ Verify names and scope before publishing. Keep evidence, private reasons, corres
 3. Copy the entire embedded schedule, starting with the “Schedule A” heading through the last entry, to `SCHEDULE-A-FORBIDDEN-ENTITIES.md` beside `LICENSE`. Promote the heading from `###` to `#` in the standalone file. Keep the wording and order identical.
 4. Search the two documents and the schedule for leftover braces and example values. Compare with the [three completed files](../examples/rill/1.5/). Keep your own copyright notices with your software.
 
-### With Python 3.9 or later
+### Render a saved configuration
 
 From the framework checkout, use the standard library helper to try the fictional release and verify the result.
 
@@ -37,16 +60,16 @@ python3 tools/render.py examples/rill/1.5/release.json build/rill
 python3 tools/render.py examples/rill/1.5/release.json build/rill --check
 ```
 
-For your own project, save a copy of [release.json](../examples/rill/1.5/release.json) as `build/release.json`. Replace all six values. Use strings for the first five fields and an array of names for `entities`, or `[]` for an empty list.
+For your own project, save a copy of [release.json](../examples/rill/1.5/release.json) as `build/release.json`. Create the `build` directory first if necessary. Replace all six values. Use strings for the first five fields and an array of names for `entities`, or `[]` for an empty list.
 
 ```sh
-python3 tools/render.py build/release.json build/review
-python3 tools/render.py build/release.json build/review --check
+python3 tools/render.py build/release.json build/review --readme
+python3 tools/render.py build/release.json build/review --readme --check
 ```
 
 Generation requires a **new directory** so an existing license cannot be overwritten. If you edit the input, choose a new output path. The helper rejects extra fields, duplicate names and multiline values. For names that require markup characters, use the manual path and inspect the rendered text.
 
-The check compares the three files byte for byte against the current input and templates. It exits unsuccessfully on a missing or changed document and leaves the files untouched. Save the input and framework revision privately so you can reproduce the result. Review the actual parties and legal fit separately.
+The check compares the three release files byte for byte against the current input and templates. With `--readme`, it also compares the generated `README-license.md` snippet. Review the final pasted text separately. A missing or changed document causes a nonzero exit without writes. Save the input and framework revision privately so you can reproduce the result. Review the actual parties and legal fit separately.
 
 ## 3. Put the terms where people get the software
 
@@ -59,7 +82,7 @@ your-project/
 └── NOTICE.md                          short summary for readers
 ```
 
-Add a link in your project README. This snippet assumes the documents sit at the project root.
+Paste your generated `README-license.md` into your project README or use this shorter notice if you prefer to link to the list. Both snippets assume the documents sit at the project root.
 
 ```markdown
 ## License
@@ -91,6 +114,16 @@ Use the file from **your completed release**. Remove stale license declarations 
 | [Python with PEP 639 support](https://packaging.python.org/en/latest/guides/licensing-examples-and-user-scenarios/) | `[project]` in `pyproject.toml` | `license = "LicenseRef-FiddyCent"` and `license-files = ["LICENSE", "SCHEDULE-A-FORBIDDEN-ENTITIES.md", "NOTICE.md"]` on separate lines |
 
 `LicenseRef-FiddyCent` is a custom reference. The complete text and schedule tell readers which terms apply. Check support in your packaging tools before publishing.
+
+### Verify the packaged files in CI
+
+Keep a copy of the framework at the revision used to generate your release. In your build job, extract the finished package into a temporary directory. Run this command from the framework checkout with paths to the release input and the directory containing the extracted `LICENSE`.
+
+```sh
+python3 tools/render.py ../my-project/release.json ../unpacked/my-project --check
+```
+
+This catches missing files and stale schedules even when the source tree looks correct. It ignores unrelated files. If you merge other notices into `NOTICE.md`, review that file separately because the exact comparison will flag the change.
 
 ### Public hosting and agreement
 

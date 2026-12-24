@@ -53,16 +53,20 @@ Skip it if your project needs an open-source license or depends on broader downs
 
 ## Adopt it
 
-1. Fill in the [license template](templates/LICENSE.md), including the project and licensor details and the release’s Schedule A in §13.
-2. Ship `SCHEDULE-A-FORBIDDEN-ENTITIES.md` beside the complete `LICENSE`. Keep the standalone schedule identical to §13 and put changes to the list in a later release.
-3. Give recipients the license for their specific version. Use the [written exception template](templates/EXCEPTION.md) if you authorize an otherwise restricted use.
+Run the offline setup tool from this checkout with Python 3.9 or later. It asks for five public project details and writes a new review folder. This command starts with an empty Schedule A. Append `--deny "Legal Name"` for each organization you want to exclude.
+
+```sh
+python3 tools/prepare.py build/first
+```
+
+**Want to exclude Anthropic, PBC?** Use the [Anthropic README and example release](examples/anthropic/README.md). It shows how to start with that one name or add it to an existing list for a new release.
+
+### What to ship
+
+1. Review the project details in §1 and names in §13 of the generated `LICENSE`. You can also [fill in the template by hand](docs/adopt.md#by-hand).
+2. Ship the complete `LICENSE`, matching `SCHEDULE-A-FORBIDDEN-ENTITIES.md` and `NOTICE.md`. Preserve existing notices and add the text from `README-license.md` to your project README.
+3. Save `release.json` with your release records. Use the [adoption guide](docs/adopt.md) to verify the files and prepare later releases. Use the [written exception template](templates/EXCEPTION.md) for case-specific approvals.
 
 Before uploading, review the hosting agreement for separate permissions around AI training and forking. See [public hosting and agreement](docs/adopt.md#public-hosting-and-agreement).
 
-Follow the [manual adoption guide](docs/adopt.md) or try the optional Python renderer with the Rill 1.5 example.
-
-```sh
-python3 tools/render.py examples/rill/1.5/release.json build/rill
-```
-
-The renderer writes `LICENSE`, `SCHEDULE-A-FORBIDDEN-ENTITIES.md`, and `NOTICE.md` into the fresh output directory. See the [framework license](LICENSE) for permission to reuse the framework itself. Ask counsel to review the terms for your project before publishing them.
+See the [framework license](LICENSE) for permission to reuse the framework itself. Ask counsel to review the terms for your project before publishing them.

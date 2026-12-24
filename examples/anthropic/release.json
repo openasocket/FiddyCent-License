@@ -1,0 +1,10 @@
+{
+  "project": "Example Project",
+  "release": "1.0.0",
+  "licensor": "Example Workshop",
+  "repository": "https://example.org/project",
+  "contact": "licenses@example.org",
+  "entities": [
+    "Anthropic, PBC"
+  ]
+}

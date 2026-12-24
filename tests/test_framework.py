@@ -13,6 +13,7 @@ from tools.render import render, SCHEDULE
 
 ROOT = Path(__file__).resolve().parents[1]
 RILL = ROOT / "examples" / "rill"
+ANTHROPIC = ROOT / "examples" / "anthropic"
 
 
 class ReleaseTests(unittest.TestCase):
@@ -34,6 +35,75 @@ class ReleaseTests(unittest.TestCase):
              str(self.output), *args],
             cwd=self.directory, capture_output=True, text=True,
         )
+
+    def prepare(self, *args, answers=""):
+        return subprocess.run(
+            [sys.executable, str(ROOT / "tools/prepare.py"), str(self.output), *args],
+            cwd=self.directory, input=answers, capture_output=True, text=True,
+        )
+
+    def test_anthropic_example_and_pasteable_notice(self):
+        data = json.loads((ANTHROPIC / "release.json").read_text(encoding="utf-8"))
+        self.assertEqual(data["entities"], ["Anthropic, PBC"])
+        answers = "\n".join(data[key] for key in (
+            "project", "release", "licensor", "repository", "contact"
+        )) + "\n"
+        result = self.prepare("--deny", "Anthropic, PBC", answers=answers)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for name in ("release.json", "LICENSE", SCHEDULE, "NOTICE.md", "README-license.md"):
+            self.assertEqual((self.output / name).read_bytes(), (ANTHROPIC / name).read_bytes())
+        for name in ("LICENSE", SCHEDULE, "README-license.md"):
+            text = (self.output / name).read_text(encoding="utf-8")
+            self.assertEqual(text.splitlines().count("- Anthropic, PBC"), 1)
+        snippet = (ANTHROPIC / "README-license.md").read_text(encoding="utf-8")
+        guide = (ANTHROPIC / "README.md").read_text(encoding="utf-8")
+        self.assertIn("```markdown\n" + snippet + "```", guide)
+
+    def test_additions_preserve_existing_release(self):
+        original = self.config.read_bytes()
+        result = self.prepare("--from", self.config, "--release", "1.6",
+                              "--deny", "Anthropic, PBC", "--deny", "Third Workshop")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.config.read_bytes(), original)
+        self.config = self.output / "release.json"
+        data = json.loads(self.config.read_text(encoding="utf-8"))
+        expected = self.data["entities"] + ["Anthropic, PBC", "Third Workshop"]
+        self.assertEqual(data, {**self.data, "release": "1.6", "entities": expected})
+        for name in ("LICENSE", SCHEDULE, "README-license.md"):
+            text = (self.output / name).read_text(encoding="utf-8")
+            self.assertIn("\n".join("- " + entity for entity in expected), text)
+        self.assertEqual(self.run_cli("--check", "--readme").returncode, 0)
+
+    def test_preparation_never_overwrites_or_reuses_a_release(self):
+        for args in ([], ["--release", "1.5"],
+                     ["--release", "1.6", "--deny", "juniper ferry"],
+                     ["--release", "1.6", "--deny", "Name\n- Other"]):
+            with self.subTest(args=args):
+                result = self.prepare("--from", self.config, *args)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertFalse(self.output.exists())
+        self.output.mkdir()
+        target = self.output / "LICENSE"
+        target.write_bytes(b"prior terms")
+        self.assertNotEqual(self.prepare("--from", self.config, "--release", "1.6").returncode, 0)
+        self.assertEqual(target.read_bytes(), b"prior terms")
+
+    def test_neutral_setup_and_readme_drift_check(self):
+        answers = "Sample\n1.0\nExample Org\nhttps://example.org/sample\nowner@example.org\n"
+        result = self.prepare(answers=answers)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.config = self.output / "release.json"
+        self.assertEqual(json.loads(self.config.read_text(encoding="utf-8"))["entities"], [])
+        for path in self.output.iterdir():
+            self.assertNotIn("Anthropic", path.read_text(encoding="utf-8"))
+        snippet = self.output / "README-license.md"
+        self.assertIn("No entities are named", snippet.read_text(encoding="utf-8"))
+        snippet.write_bytes(b"stale")
+        self.assertEqual(self.run_cli("--check").returncode, 0)
+        failure = self.run_cli("--check", "--readme")
+        self.assertNotEqual(failure.returncode, 0)
+        self.assertIn(snippet.name, failure.stderr)
+        self.assertEqual(snippet.read_bytes(), b"stale")
 
     def test_checked_in_packages_reproduce(self):
         for version in ("1.4", "1.5"):
